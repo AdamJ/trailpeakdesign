@@ -72,6 +72,8 @@ Add `class="dark"` to `<html>` (or any ancestor) to flip the semantic tokens (`-
 - `earth-mist` (`#C8BDB2`) — `--fg-muted` in dark mode (8.64:1 on earth-soil, 6.28:1 on earth-bark, 4.84:1 on earth-bark-raise).
 - `earth-bark-raise` (`#5E4432`) — `--bg-3` and `--border` in dark mode; a half-step lighter than `earth-bark` for visible elevation without a new hue.
 
+`--bg-grouped` is the backdrop behind grouped lists, where rows sit on `--bg-page` (the iOS inset-grouped pattern). It is dune in light mode and `rgb(60, 42, 28)` in dark mode, the midpoint of soil and bark, so rows separate from the backdrop by one quiet step (1.20:1 light, 1.17:1 dark) instead of the stronger jump to `--bg-3`. The dark value is a literal on the semantic token rather than a new palette color. Muted text clears 4.5:1 on it in both themes, so section headers and footers can use `--fg-muted`.
+
 Brand accents (`trail-clay`, `trail-ember`, `trail-moss`) stay constant across themes. This mirrors the dark theme already shipped in `shadcn/theme.css`.
 
 **Contrast pairings (WCAG 2.2 AA).**
