@@ -20,4 +20,5 @@
 - Use var(--token); never hardcode hex or rgb().
 - Shadows are offset-only: X Y 0 0 color.
 - Icons are Phosphor via CDN; no inline SVG.
+- Status color (--signal-*, --priority-*, --project-*) always pairs with a glyph and a text label.
 - Text on --bg-3 uses --fg-secondary, not --fg-muted. Body-size accent text uses --accent-strong, not --accent.

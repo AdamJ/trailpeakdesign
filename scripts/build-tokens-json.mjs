@@ -20,7 +20,7 @@ function parseBlock(selector) {
 function group(name) {
   if (/^--(earth|trail|ink|paper)-/.test(name)) return "palette";
   if (/^--(shadow|overlay)-/.test(name)) return "shadow-color";
-  if (/^--(fg|bg|accent|border|danger|focus|text)/.test(name)) return "semantic";
+  if (/^--(fg|bg|accent|border|danger|focus|text|signal|priority|project)/.test(name)) return "semantic";
   if (/^--font-/.test(name)) return "font";
   if (/^--fs-/.test(name)) return "font-size";
   if (/^--space-/.test(name)) return "space";

@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Trail Peak Design — Colors: Status, priority, and project</title>
+<link rel="stylesheet" href="../colors_and_type.css">
+<script src="https://unpkg.com/@phosphor-icons/web@2.1.1"></script>
+<style>
+body{margin:0;padding:20px;background:var(--bg-page);font-family:var(--font-sans);color:var(--fg-primary)}
+h2{font-size:var(--fs-16);margin:var(--space-6) 0 var(--space-2)}
+p.note{font-size:var(--fs-14);color:var(--fg-secondary);margin:0 0 var(--space-3)}
+.toggle{padding:6px 12px;font-family:var(--font-sans);font-size:13px;font-weight:600;border-radius:var(--radius-sm);border:1px solid var(--input-border);background:var(--bg-secondary);color:var(--fg-primary);cursor:pointer}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:var(--space-3)}
+.surface{padding:var(--space-3);border:1px solid var(--border);border-radius:var(--radius-sm)}
+.surface--page{background:var(--bg-page)}
+.surface--raised{background:var(--bg-secondary)}
+.surface h3{font-size:var(--fs-12);font-weight:600;color:var(--fg-secondary);margin:0 0 var(--space-2);text-transform:uppercase;letter-spacing:.06em}
+.sig{display:flex;align-items:center;gap:var(--space-2);font-size:var(--fs-14);font-weight:600;padding:2px 0}
+.sig code{font-weight:400;font-size:var(--fs-12);color:var(--fg-muted);margin-left:auto}
+.pills{display:flex;flex-wrap:wrap;gap:var(--space-2)}
+.pill{display:inline-flex;align-items:center;gap:var(--space-1);padding:2px 10px;border-radius:var(--radius-pill);font-size:var(--fs-12);font-weight:600;color:var(--signal-foreground)}
+.meter-row{display:flex;align-items:center;gap:var(--space-3);font-size:var(--fs-14);padding:4px 0}
+.meter{display:flex;gap:3px}
+.meter span{width:16px;height:8px;border-radius:var(--radius-xs);background:var(--priority-track)}
+.meter-row .label{min-width:64px}
+.proj{border-radius:var(--radius-sm);padding:var(--space-3);border-left:6px solid}
+.proj strong{display:block;font-size:var(--fs-14)}
+.proj small{color:var(--fg-secondary)}
+</style>
+</head>
+<body>
+<main>
+<button class="toggle" type="button" onclick="document.documentElement.classList.toggle('dark')">Toggle dark mode</button>
+
+<h2>Signal</h2>
+<p class="note">Status and deadline color. Always pair with a glyph and a label. Every tint is AA text on <code>--bg-page</code>, <code>--bg-secondary</code>, and <code>--bg-grouped</code>.</p>
+<div class="grid">
+  <div class="surface surface--page">
+    <h3>Status</h3>
+    <div class="sig" style="color:var(--signal-todo)"><i class="ph ph-circle" aria-hidden="true"></i>To do<code>--signal-todo</code></div>
+    <div class="sig" style="color:var(--signal-in-progress)"><i class="ph ph-circle-half" aria-hidden="true"></i>In progress<code>--signal-in-progress</code></div>
+    <div class="sig" style="color:var(--signal-done)"><i class="ph ph-check-circle" aria-hidden="true"></i>Done<code>--signal-done</code></div>
+    <div class="sig" style="color:var(--signal-blocked)"><i class="ph ph-prohibit" aria-hidden="true"></i>Blocked<code>--signal-blocked</code></div>
+  </div>
+  <div class="surface surface--raised">
+    <h3>Deadline</h3>
+    <div class="sig" style="color:var(--signal-overdue)"><i class="ph ph-warning-circle" aria-hidden="true"></i>Overdue<code>--signal-overdue</code></div>
+    <div class="sig" style="color:var(--signal-due-today)"><i class="ph ph-clock" aria-hidden="true"></i>Due today<code>--signal-due-today</code></div>
+    <div class="sig" style="color:var(--signal-due-soon)"><i class="ph ph-calendar" aria-hidden="true"></i>Due soon<code>--signal-due-soon</code></div>
+    <div class="sig" style="color:var(--signal-later)"><i class="ph ph-calendar-blank" aria-hidden="true"></i>Later<code>--signal-later</code></div>
+  </div>
+  <div class="surface surface--page">
+    <h3>Filled, with --signal-foreground</h3>
+    <div class="pills">
+      <span class="pill" style="background:var(--signal-in-progress)"><i class="ph ph-circle-half" aria-hidden="true"></i>In progress</span>
+      <span class="pill" style="background:var(--signal-done)"><i class="ph ph-check" aria-hidden="true"></i>Done</span>
+      <span class="pill" style="background:var(--signal-blocked)"><i class="ph ph-prohibit" aria-hidden="true"></i>Blocked</span>
+      <span class="pill" style="background:var(--signal-overdue)"><i class="ph ph-warning-circle" aria-hidden="true"></i>Overdue</span>
+      <span class="pill" style="background:var(--signal-due-today)"><i class="ph ph-clock" aria-hidden="true"></i>Due today</span>
+      <span class="pill" style="background:var(--signal-todo)"><i class="ph ph-circle" aria-hidden="true"></i>To do</span>
+    </div>
+  </div>
+</div>
+
+<h2>Priority</h2>
+<p class="note">A single-hue ramp drawn as a four-segment meter plus a text label. Non-text only: each step clears 3:1 against <code>--priority-track</code> and the surface.</p>
+<div class="grid">
+  <div class="surface surface--raised">
+    <div class="meter-row"><span class="label">None</span><span class="meter" aria-hidden="true"><span></span><span></span><span></span><span></span></span></div>
+    <div class="meter-row"><span class="label">Low</span><span class="meter" aria-hidden="true"><span style="background:var(--priority-low)"></span><span></span><span></span><span></span></span></div>
+    <div class="meter-row"><span class="label">Medium</span><span class="meter" aria-hidden="true"><span style="background:var(--priority-medium)"></span><span style="background:var(--priority-medium)"></span><span></span><span></span></span></div>
+    <div class="meter-row"><span class="label">High</span><span class="meter" aria-hidden="true"><span style="background:var(--priority-high)"></span><span style="background:var(--priority-high)"></span><span style="background:var(--priority-high)"></span><span></span></span></div>
+    <div class="meter-row"><span class="label">Urgent</span><span class="meter" aria-hidden="true"><span style="background:var(--priority-urgent)"></span><span style="background:var(--priority-urgent)"></span><span style="background:var(--priority-urgent)"></span><span style="background:var(--priority-urgent)"></span></span></div>
+  </div>
+</div>
+
+<h2>Project</h2>
+<p class="note">Per-project identity. The tint marks the project (stripe, icon, or label); the wash sits behind <code>--fg-primary</code> and <code>--fg-secondary</code> content.</p>
+<div class="grid">
+  <div class="proj" style="background:var(--project-azure-wash);border-color:var(--project-azure)"><strong style="color:var(--project-azure)">Azure</strong><small>--project-azure / -wash</small></div>
+  <div class="proj" style="background:var(--project-teal-wash);border-color:var(--project-teal)"><strong style="color:var(--project-teal)">Teal</strong><small>--project-teal / -wash</small></div>
+  <div class="proj" style="background:var(--project-violet-wash);border-color:var(--project-violet)"><strong style="color:var(--project-violet)">Violet</strong><small>--project-violet / -wash</small></div>
+  <div class="proj" style="background:var(--project-rose-wash);border-color:var(--project-rose)"><strong style="color:var(--project-rose)">Rose</strong><small>--project-rose / -wash</small></div>
+  <div class="proj" style="background:var(--project-amber-wash);border-color:var(--project-amber)"><strong style="color:var(--project-amber)">Amber</strong><small>--project-amber / -wash</small></div>
+  <div class="proj" style="background:var(--project-moss-wash);border-color:var(--project-moss)"><strong style="color:var(--project-moss)">Moss</strong><small>--project-moss / -wash</small></div>
+</div>
+</main>
+</body>
+</html>

@@ -117,6 +117,31 @@ const PAIRS = {
   ],
 };
 
+// Status, priority, and project colors (BrimfieldUI's TaskStat layer).
+// Signal and project tints are text on every page-level surface; priority is
+// a non-text meter ramp that must separate from its track and the surface.
+const SURFACES = ["--bg-page", "--bg-secondary", "--bg-grouped"];
+const SIGNALS = ["todo", "in-progress", "done", "blocked", "overdue", "due-today", "due-soon", "later"].map((s) => `--signal-${s}`);
+const PRIORITIES = ["low", "medium", "high", "urgent"].map((p) => `--priority-${p}`);
+const PROJECTS = ["azure", "teal", "violet", "rose", "amber", "moss"].map((p) => `--project-${p}`);
+for (const theme of ["light", "dark"]) {
+  const pairs = PAIRS[theme];
+  for (const s of SIGNALS) {
+    for (const bg of SURFACES) pairs.push([s, bg, TEXT]);
+    pairs.push(["--signal-foreground", s, TEXT]); // label on a filled status pill
+  }
+  for (const p of PRIORITIES) {
+    for (const bg of ["--bg-page", "--bg-secondary"]) pairs.push([p, bg, NON_TEXT]);
+    pairs.push([p, "--priority-track", NON_TEXT]);
+  }
+  for (const p of PROJECTS) {
+    for (const bg of SURFACES) pairs.push([p, bg, TEXT]);
+    pairs.push([p, `${p}-wash`, TEXT]);
+    pairs.push(["--fg-primary", `${p}-wash`, TEXT]);
+    pairs.push(["--fg-secondary", `${p}-wash`, TEXT]);
+  }
+}
+
 let failures = 0;
 for (const [theme, vars] of [["light", light], ["dark", dark]]) {
   for (const [fg, bg, min] of PAIRS[theme]) {
