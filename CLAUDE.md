@@ -32,7 +32,7 @@ Token categories and their locations within the file:
 | Brand palette         | `--earth-*`, `--trail-*`, `--ink-*`, `--paper-*`                                                                                   |
 | Shadows               | `--shadow-*`, `--overlay-*`                                                                                                        |
 | Semantic colors       | `--fg-*`, `--bg-*`, `--accent*`, `--border*`, `--danger*`, `--focus-ring`, `--accent-foreground`, `--shadow-ink`, `--input-border` |
-| Status colors         | `--signal-*`, `--priority-*`, `--project-*` (task-tracking layer from BrimfieldUI's TaskStat)                                       |
+| Status colors         | `--accent-select*`, `--signal-*`, `--priority-*`, `--project-*` (task-tracking layer from BrimfieldUI's TaskStat)                  |
 | Typography families   | `--font-sans`, `--font-serif`, `--font-display`, `--font-code`                                                                     |
 | Type scale            | `--fs-12` through `--fs-96`                                                                                                        |
 | Spacing               | `--space-1` through `--space-20` (4px base)                                                                                        |
@@ -59,6 +59,7 @@ Dark mode is a `.dark` class block in `colors_and_type.css` — it remaps semant
   - `--fg-inverse` on `--bg-dark` is a light-mode pairing. In dark mode both resolve to soil (1:1); use `--fg-primary` on `--bg-dark` there.
   - Dark `--focus-ring` (clay) is 3.02:1 on `--bg-secondary` and 2.33:1 on `--bg-3`. Keep focusable controls off `--bg-3` in dark mode.
   - Dark `--border` (1.78:1 on soil) is decorative. Do not use it as the only boundary of an input.
+  - `--accent-select` (blue) is the selection and emphasis accent for task apps: selected chips, progress, and highlighted rows. It is AA text on `--bg-page`, `--bg-secondary`, `--bg-grouped` and `--accent-select-wash` in both themes, and `--accent-select-foreground` labels a filled chip. It never replaces `--accent-strong` for primary actions or `--accent-control` for checked controls.
   - `--signal-*` and `--project-*` tints are AA text on `--bg-page`, `--bg-secondary` and `--bg-grouped` in both themes, not on `--bg-3`. A filled status pill uses `--signal-foreground` (sand in light, soil in dark). Status color never stands alone: pair it with a Phosphor glyph and a text label.
   - `--priority-*` is a non-text ramp for a four-segment meter over `--priority-track` (3:1 against the track and the surface). Always show the priority label as text; do not set priority text in these colors.
   - `--project-*` tints mark a project (stripe, icon, label); `--project-*-wash` is a substrate for `--fg-primary` and `--fg-secondary` text and the matching tint. Do not put `--fg-muted` on a wash.
@@ -116,7 +117,7 @@ Markup rules:
 ## Machine-readable layer
 
 - `tokens.json` is generated: run `node scripts/build-tokens-json.mjs` after any token change and commit the result.
-- `tokens.json` is also the iOS source. [BrimfieldUI](https://github.com/AdamJ/brimfield-ui), the SwiftUI package for the iOS apps, maps its core colorsets to Trail Peak tokens in its `trailpeak-tokens.json` and regenerates them with `scripts/sync-trailpeak-tokens.py`. Its CI fails when the colorsets drift from Trail Peak. Renaming a mapped token (`--accent-strong`, `--accent-control`, `--focus-ring`, `--input-border`, `--border-subtle`, `--fg-*`, `--bg-*`, `--accent-alt-text`, `--accent-foreground`, `--danger*`, `--signal-*`, `--priority-*`, `--project-*`, and the `--earth-*` palette entries it references) breaks that sync, so update the mapping in the same change. A value change only needs the sync script run in BrimfieldUI.
+- `tokens.json` is also the iOS source. [BrimfieldUI](https://github.com/AdamJ/brimfield-ui), the SwiftUI package for the iOS apps, maps its core colorsets to Trail Peak tokens in its `trailpeak-tokens.json` and regenerates them with `scripts/sync-trailpeak-tokens.py`. Its CI fails when the colorsets drift from Trail Peak. Renaming a mapped token (`--accent-strong`, `--accent-control`, `--focus-ring`, `--input-border`, `--border-subtle`, `--fg-*`, `--bg-*`, `--accent-alt-text`, `--accent-foreground`, `--danger*`, `--accent-select*`, `--signal-*`, `--priority-*`, `--project-*`, and the `--earth-*` palette entries it references) breaks that sync, so update the mapping in the same change. A value change only needs the sync script run in BrimfieldUI.
 - `components.json` and the class table in the Components section are generated from `components.css`: run `node scripts/build-components-json.mjs` after editing it. The script also lints (no hardcoded colors, no undefined tokens, every base class needs a `/** @use ... */` comment); CI fails if the generated files are stale.
 - `llms.txt` is the agent index; keep it in sync when files are added or renamed.
 - `scripts/check-token-contrast.mjs` checks semantic contrast in both themes. `scripts/scan-token-adoption.mjs <dir>` reports token vs hardcoded color use in a consumer project.

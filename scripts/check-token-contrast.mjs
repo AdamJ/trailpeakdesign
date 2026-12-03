@@ -117,7 +117,7 @@ const PAIRS = {
   ],
 };
 
-// Status, priority, and project colors (BrimfieldUI's TaskStat layer).
+// Selection accent and status, priority, and project colors (BrimfieldUI's TaskStat layer).
 // Signal and project tints are text on every page-level surface; priority is
 // a non-text meter ramp that must separate from its track and the surface.
 const SURFACES = ["--bg-page", "--bg-secondary", "--bg-grouped"];
@@ -126,6 +126,10 @@ const PRIORITIES = ["low", "medium", "high", "urgent"].map((p) => `--priority-${
 const PROJECTS = ["azure", "teal", "violet", "rose", "amber", "moss"].map((p) => `--project-${p}`);
 for (const theme of ["light", "dark"]) {
   const pairs = PAIRS[theme];
+  for (const bg of [...SURFACES, "--accent-select-wash"]) pairs.push(["--accent-select", bg, TEXT]);
+  pairs.push(["--fg-primary", "--accent-select-wash", TEXT]);
+  pairs.push(["--fg-secondary", "--accent-select-wash", TEXT]);
+  pairs.push(["--accent-select-foreground", "--accent-select", TEXT]);
   for (const s of SIGNALS) {
     for (const bg of SURFACES) pairs.push([s, bg, TEXT]);
     pairs.push(["--signal-foreground", s, TEXT]); // label on a filled status pill
