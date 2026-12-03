@@ -20,7 +20,11 @@
     "colorset",
     "colorsets",
     "SwiftUI",
-    "trailpeak"
+    "trailpeak",
+    "appnav",
+    "tabbar",
+    "brimfield",
+    "Brimfield"
   ],
   "ignorePaths": [
     "ds-inspection/**",
