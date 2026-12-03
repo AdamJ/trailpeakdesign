@@ -170,14 +170,12 @@
       "variants": [],
       "states": [],
       "tokens": [
-        "--accent-strong",
+        "--accent-control",
         "--fg-primary",
         "--fs-14",
         "--space-2"
       ],
-      "darkTokens": [
-        "--accent"
-      ]
+      "darkTokens": []
     }
   }
 }

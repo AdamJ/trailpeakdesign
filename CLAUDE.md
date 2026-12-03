@@ -53,7 +53,7 @@ Dark mode is a `.dark` class block in `colors_and_type.css` — it remaps semant
 - **Contrast pairing rules (AA, verified for both themes):**
   - `--bg-3` carries `--fg-primary` and `--fg-secondary` text only. In light mode `--fg-muted` is 3.26:1 and `--accent-alt-text` is 3.52:1 on it; in dark mode `--danger` is 3.61:1 and `--accent-alt-text` is 3.46:1.
   - `--accent` (clay) is for fills, large text and non-text only (3.40:1 on sand, 2.83:1 on dune). Use `--accent-strong` for body text (5.52:1 on sand, 4.59:1 on dune). Clay large text belongs on `--bg-page` only.
-  - `--accent-strong` (ember) is light-mode text only: it is 2.57:1 on soil, so dark-mode controls that need an accent (checkbox `accent-color`) use `--accent` instead.
+  - `--accent-strong` (ember) is light-mode text only: it is 2.57:1 on soil, so checked controls use `--accent-control` (ember in light, clay in dark).
   - 12–14px accent-alt text uses `--accent-alt-text`, not `--accent-alt`. Dark `--accent-alt` (moss) is 2.77:1 on soil: fill only.
   - `--fg-inverse` on `--bg-dark` is a light-mode pairing. In dark mode both resolve to soil (1:1); use `--fg-primary` on `--bg-dark` there.
   - Dark `--focus-ring` (clay) is 3.02:1 on `--bg-secondary` and 2.33:1 on `--bg-3`. Keep focusable controls off `--bg-3` in dark mode.

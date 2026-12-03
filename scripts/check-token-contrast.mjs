@@ -71,7 +71,7 @@ const PAIRS = {
     ["--focus-ring", "--bg-page", NON_TEXT],
     ["--focus-ring", "--bg-secondary", NON_TEXT],
     ["--focus-ring", "--bg-3", NON_TEXT],
-    ["--accent-strong", "--bg-page", NON_TEXT], // checkbox accent-color
+    ["--accent-control", "--bg-page", NON_TEXT],
     ["--border", "--bg-page", NON_TEXT],
     ["--input-border", "--bg-page", NON_TEXT],
     ["--accent-foreground", "--accent-strong", TEXT],
@@ -93,7 +93,7 @@ const PAIRS = {
     ["--danger-foreground", "--danger", TEXT],
     ["--focus-ring", "--bg-page", NON_TEXT],
     ["--focus-ring", "--bg-secondary", NON_TEXT],
-    ["--accent", "--bg-page", NON_TEXT], // checkbox accent-color (.dark .tp-check)
+    ["--accent-control", "--bg-page", NON_TEXT],
     ["--input-border", "--bg-page", NON_TEXT],
     ["--input-border", "--bg-secondary", NON_TEXT],
     ["--accent-foreground", "--accent-strong", TEXT],
