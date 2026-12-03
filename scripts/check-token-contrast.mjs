@@ -83,6 +83,9 @@ const PAIRS = {
     ["--accent-foreground", "--accent-control", NON_TEXT], // checkmark, dash, dot
     ["--border", "--bg-page", NON_TEXT],
     ["--input-border", "--bg-page", NON_TEXT],
+    ["--accent-foreground", "--accent-alt", TEXT], // .tp-badge--alt label, .tp-list-icon glyph
+    ["--input-border", "--bg-secondary", NON_TEXT], // .tp-switch and .tp-segmented boundary on their track
+    ["--accent-control", "--bg-grouped", NON_TEXT], // .tp-appnav sidebar current-item bar
     ["--accent-foreground", "--accent-strong", TEXT],
   ],
   dark: [
@@ -113,6 +116,8 @@ const PAIRS = {
     ["--accent-foreground", "--accent-control", NON_TEXT], // checkmark, dash, dot
     ["--input-border", "--bg-page", NON_TEXT],
     ["--input-border", "--bg-secondary", NON_TEXT],
+    ["--accent-foreground", "--accent-alt", TEXT], // .tp-badge--alt label, .tp-list-icon glyph
+    ["--accent-control", "--bg-grouped", NON_TEXT], // .tp-appnav sidebar current-item bar
     ["--accent-foreground", "--accent-strong", TEXT],
   ],
 };

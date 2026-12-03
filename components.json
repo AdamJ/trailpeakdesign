@@ -203,6 +203,252 @@
         "--space-2"
       ],
       "darkTokens": []
+    },
+    "tp-badge": {
+      "use": "Non-interactive status label: pill, 1px border, 12px semibold. Variants: accent, alt (moss), outline, danger. Optional leading Phosphor icon; never the only cue for status",
+      "variants": [
+        "tp-badge--accent",
+        "tp-badge--alt",
+        "tp-badge--danger",
+        "tp-badge--outline"
+      ],
+      "states": [],
+      "tokens": [
+        "--accent-alt",
+        "--accent-foreground",
+        "--accent-strong",
+        "--bg-secondary",
+        "--border",
+        "--danger",
+        "--danger-foreground",
+        "--fg-primary",
+        "--fg-secondary",
+        "--font-sans",
+        "--fs-12",
+        "--fs-14",
+        "--radius-pill",
+        "--shadow-ink",
+        "--space-1",
+        "--space-3"
+      ],
+      "darkTokens": []
+    },
+    "tp-grouped": {
+      "use": "Grouped-list backdrop (iOS inset grouped): --bg-grouped fill behind one or more .tp-list sections",
+      "variants": [],
+      "states": [],
+      "tokens": [
+        "--bg-grouped",
+        "--space-4",
+        "--space-6"
+      ],
+      "darkTokens": []
+    },
+    "tp-list": {
+      "use": "One grouped-list section: an optional heading, a ul of .tp-list-row items on --bg-page, and an optional p footer",
+      "variants": [],
+      "states": [],
+      "tokens": [
+        "--bg-page",
+        "--border",
+        "--border-subtle",
+        "--fg-secondary",
+        "--font-sans",
+        "--fs-12",
+        "--radius-md",
+        "--space-2",
+        "--space-4",
+        "--tp-list-inset"
+      ],
+      "darkTokens": []
+    },
+    "tp-list-icon": {
+      "use": "Leading 28px icon tile in a .tp-list-row; holds one Phosphor icon on --accent-alt (moss) unless the row sets another fill",
+      "variants": [
+        "tp-list-icon--accent"
+      ],
+      "states": [],
+      "tokens": [
+        "--accent-alt",
+        "--accent-foreground",
+        "--accent-strong",
+        "--fs-16",
+        "--radius-sm",
+        "--space-3",
+        "--space-4"
+      ],
+      "darkTokens": []
+    },
+    "tp-list-row": {
+      "use": "Row inside a .tp-list ul: 44px minimum, slots in order .tp-list-icon, .tp-list-label, .tp-list-detail, then a trailing ph-caret-right or .tp-switch. On an a or button it gets hover and focus",
+      "variants": [
+        "tp-list-row--danger"
+      ],
+      "states": [
+        ".is-hover",
+        ":focus",
+        ":hover",
+        "[aria-disabled=\"true\"]"
+      ],
+      "tokens": [
+        "--bg-secondary",
+        "--danger",
+        "--fg-muted",
+        "--fg-primary",
+        "--focus-ring",
+        "--font-sans",
+        "--fs-14",
+        "--fs-16",
+        "--space-2",
+        "--space-3",
+        "--space-4"
+      ],
+      "darkTokens": []
+    },
+    "tp-list-label": {
+      "use": "Title column of a .tp-list-row; grows to fill. An optional small inside is the subtitle",
+      "variants": [],
+      "states": [],
+      "tokens": [
+        "--fg-muted",
+        "--fs-12"
+      ],
+      "darkTokens": []
+    },
+    "tp-list-detail": {
+      "use": "Trailing value in a .tp-list-row (for example a rate or count), before the chevron",
+      "variants": [],
+      "states": [],
+      "tokens": [
+        "--fg-muted",
+        "--fs-14"
+      ],
+      "darkTokens": []
+    },
+    "tp-switch": {
+      "use": "On or off setting: input type=checkbox role=switch with a visible label; 48x28 track, --accent-control when on. Space toggles. .is-hover and .is-focus force those looks for specimens",
+      "variants": [],
+      "states": [
+        ".is-hover",
+        ":disabled",
+        ":hover"
+      ],
+      "tokens": [
+        "--accent-control",
+        "--accent-foreground",
+        "--bg-page",
+        "--bg-secondary",
+        "--dur-fast",
+        "--dur-med",
+        "--ease-trail",
+        "--focus-ring",
+        "--input-border",
+        "--radius-pill",
+        "--shadow-card"
+      ],
+      "darkTokens": [
+        "--earth-bark-raise"
+      ]
+    },
+    "tp-segmented": {
+      "use": "Single choice among 2 to 5 short options: a fieldset of label+radio segments; arrow keys move the choice. Selected segment is --accent-strong with a bordered thumb. For switching views, use tabs instead",
+      "variants": [],
+      "states": [
+        ".is-hover",
+        ":disabled",
+        ":focus",
+        ":hover"
+      ],
+      "tokens": [
+        "--accent-foreground",
+        "--accent-strong",
+        "--bg-3",
+        "--bg-secondary",
+        "--dur-fast",
+        "--ease-trail",
+        "--fg-primary",
+        "--focus-ring",
+        "--font-sans",
+        "--fs-14",
+        "--input-border",
+        "--radius-md",
+        "--radius-sm",
+        "--shadow-card",
+        "--space-1",
+        "--space-3"
+      ],
+      "darkTokens": [
+        "--earth-bark-raise"
+      ]
+    },
+    "tp-navbar": {
+      "use": "Top bar: header with a brand link, a nav ul of links (aria-current=\"page\" marks the current one with an --accent-control bar), and optional trailing actions. Links scroll sideways on narrow screens",
+      "variants": [],
+      "states": [
+        ".is-hover",
+        ":hover",
+        "[aria-current=\"page\"]"
+      ],
+      "tokens": [
+        "--accent-control",
+        "--bg-page",
+        "--bg-secondary",
+        "--border-subtle",
+        "--fg-primary",
+        "--font-serif",
+        "--fs-16",
+        "--fs-20",
+        "--radius-sm",
+        "--space-1",
+        "--space-2",
+        "--space-3",
+        "--space-6"
+      ],
+      "darkTokens": []
+    },
+    "tp-app": {
+      "use": "App layout for .tp-appnav: content above a bottom tab bar on compact widths, sidebar beside content from 768px. Put .tp-appnav first and the content element second",
+      "variants": [],
+      "states": [],
+      "tokens": [
+        "--bg-page"
+      ],
+      "darkTokens": []
+    },
+    "tp-appnav": {
+      "use": "App sections nav: a nav with a ul of icon+label links, aria-current=\"page\" on the current one. Inside .tp-app: tab bar below 768px, sidebar from 768px. --tabbar keeps the tab bar; --sidebar gives a standalone nav the sidebar from 768px",
+      "variants": [
+        "tp-appnav--sidebar",
+        "tp-appnav--tabbar"
+      ],
+      "states": [
+        ".is-hover",
+        ":focus",
+        ":hover",
+        "[aria-current=\"page\"]"
+      ],
+      "tokens": [
+        "--accent-control",
+        "--bg-grouped",
+        "--bg-page",
+        "--bg-secondary",
+        "--border",
+        "--fg-muted",
+        "--fg-primary",
+        "--focus-ring",
+        "--fs-12",
+        "--fs-16",
+        "--fs-20",
+        "--fs-24",
+        "--input-border",
+        "--radius-sm",
+        "--radius-xs",
+        "--space-1",
+        "--space-2",
+        "--space-3",
+        "--space-4"
+      ],
+      "darkTokens": []
     }
   }
 }

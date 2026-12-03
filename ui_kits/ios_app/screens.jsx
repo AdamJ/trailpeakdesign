@@ -519,7 +519,7 @@ function SettingsScreen() {
     <span style={{ fontFamily: "'Fira Code', monospace", fontSize: 14, color: TP.stone }}>{children}</span>
   );
   const SwitchOn = () => (
-    <div style={{ width: 52, height: 30, borderRadius: 15, background: TP.moss, border: `2px solid ${TP.bark}`, position: 'relative', flexShrink: 0 }}>
+    <div style={{ width: 52, height: 30, borderRadius: 15, background: 'var(--accent-control)', border: `2px solid ${TP.bark}`, position: 'relative', flexShrink: 0 }}>
       <div style={{ position: 'absolute', top: 2, left: 24, width: 22, height: 22, borderRadius: '50%', background: TP.sand, border: `1.5px solid ${TP.bark}` }}/>
     </div>
   );

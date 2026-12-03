@@ -12,8 +12,10 @@ A list of preview components and elements, viewable in the browser.
 - [Checkbox and Radio](/preview/checkbox-radio.html)
 - [Form Fields](/preview/form-fields.html)
 - [Icons](/preview/icons.html)
+- [List Rows](/preview/list-rows.html)
 - [Logo](/preview/logo.html)
 - [Navigation](/preview/navigation.html)
+- [Switch and Segmented](/preview/switch-segmented.html)
 
 ## Tokens
 

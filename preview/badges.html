@@ -1,18 +1,45 @@
-<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>Trail Peak Design — Badges</title><link rel="stylesheet" href="../colors_and_type.css">
-<style>body{margin:0;padding:24px;background:var(--bg-page);font-family:var(--font-sans);color:var(--fg-primary)}
-.row{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:14px;align-items:center}
-.lbl{font-family:var(--font-code);font-size:11px;color:var(--fg-muted);min-width:90px}
-.badge{display:inline-flex;align-items:center;padding:4px 10px;border-radius:999px;font-size:12px;font-weight:600;border:1px solid var(--earth-bark)}
-.b-def{background:var(--earth-dune);color:var(--earth-soil)}
-.b-acc{background:var(--trail-ember);color:var(--earth-sand)}
-.b-out{background:transparent;color:var(--earth-bark)}
-.b-moss{background:var(--trail-moss);color:var(--earth-sand);border-color:var(--trail-moss)}
-.demo-dark{background:var(--earth-soil);padding:12px;border-radius:8px;display:flex;gap:10px;margin-top:6px}
-.b-dark{background:var(--earth-sand);color:var(--earth-soil)}
-</style></head><body>
-<div class="row"><span class="lbl">default</span><span class="badge b-def">Default</span><span class="badge b-def">new</span><span class="badge b-def">2026</span></div>
-<div class="row"><span class="lbl">accent</span><span class="badge b-acc">Accent</span><span class="badge b-acc">live</span></div>
-<div class="row"><span class="lbl">outline</span><span class="badge b-out">Outline</span><span class="badge b-out">draft</span></div>
-<div class="row"><span class="lbl">moss</span><span class="badge b-moss">Moss</span><span class="badge b-moss">shipped</span></div>
-<div class="row"><span class="lbl">on dark</span><div class="demo-dark"><span class="badge b-dark">On dark</span><span class="badge b-acc">accent</span></div></div>
-</body></html>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Trail Peak Design — Badges</title>
+<link rel="stylesheet" href="../colors_and_type.css">
+<link rel="stylesheet" href="../components.css">
+<style>
+body { margin: 0; }
+.theme { padding: var(--space-6); }
+.lbl { font-family: var(--font-code); font-size: var(--fs-12); color: var(--fg-muted); min-width: 96px; }
+</style>
+</head>
+<body class="tp-page">
+<main>
+  <section class="theme tp-stack" aria-labelledby="light-title">
+    <h1 class="tp-h3" id="light-title">Badges, light</h1>
+    <div class="tp-row"><span class="lbl">default</span><span class="tp-badge">Default</span><span class="tp-badge">new</span><span class="tp-badge">2026</span></div>
+    <div class="tp-row"><span class="lbl">accent</span><span class="tp-badge tp-badge--accent">Accent</span><span class="tp-badge tp-badge--accent"><i class="ph-fill ph-circle" aria-hidden="true"></i>Live</span></div>
+    <div class="tp-row"><span class="lbl">alt</span><span class="tp-badge tp-badge--alt">Alt</span><span class="tp-badge tp-badge--alt"><i class="ph ph-check" aria-hidden="true"></i>Shipped</span></div>
+    <div class="tp-row"><span class="lbl">outline</span><span class="tp-badge tp-badge--outline">Outline</span><span class="tp-badge tp-badge--outline">Draft</span></div>
+    <div class="tp-row"><span class="lbl">danger</span><span class="tp-badge tp-badge--danger"><i class="ph ph-warning" aria-hidden="true"></i>Overdue</span></div>
+    <div class="tp-card tp-stack">
+      <h2 class="tp-h4">On a card</h2>
+      <div class="tp-row"><span class="tp-badge">Default</span><span class="tp-badge tp-badge--accent">Accent</span><span class="tp-badge tp-badge--alt">Alt</span><span class="tp-badge tp-badge--outline">Outline</span><span class="tp-badge tp-badge--danger">Danger</span></div>
+    </div>
+  </section>
+
+  <section class="dark tp-page theme tp-stack" aria-labelledby="dark-title">
+    <h2 class="tp-h3" id="dark-title">Badges, dark</h2>
+    <div class="tp-row"><span class="lbl">default</span><span class="tp-badge">Default</span><span class="tp-badge">new</span><span class="tp-badge">2026</span></div>
+    <div class="tp-row"><span class="lbl">accent</span><span class="tp-badge tp-badge--accent">Accent</span><span class="tp-badge tp-badge--accent"><i class="ph-fill ph-circle" aria-hidden="true"></i>Live</span></div>
+    <div class="tp-row"><span class="lbl">alt</span><span class="tp-badge tp-badge--alt">Alt</span><span class="tp-badge tp-badge--alt"><i class="ph ph-check" aria-hidden="true"></i>Shipped</span></div>
+    <div class="tp-row"><span class="lbl">outline</span><span class="tp-badge tp-badge--outline">Outline</span><span class="tp-badge tp-badge--outline">Draft</span></div>
+    <div class="tp-row"><span class="lbl">danger</span><span class="tp-badge tp-badge--danger"><i class="ph ph-warning" aria-hidden="true"></i>Overdue</span></div>
+    <div class="tp-card tp-stack">
+      <h3 class="tp-h4">On a card</h3>
+      <div class="tp-row"><span class="tp-badge">Default</span><span class="tp-badge tp-badge--accent">Accent</span><span class="tp-badge tp-badge--alt">Alt</span><span class="tp-badge tp-badge--outline">Outline</span><span class="tp-badge tp-badge--danger">Danger</span></div>
+    </div>
+  </section>
+</main>
+<script src="https://unpkg.com/@phosphor-icons/web@2.1.1"></script>
+</body>
+</html>
