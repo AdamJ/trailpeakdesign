@@ -96,6 +96,7 @@
   --bg-page:           var(--earth-sand);  /* page */
   --bg-secondary:           var(--earth-dune);  /* raised surface */
   --bg-3:           var(--earth-tan);   /* code / chip */
+  --bg-grouped:     var(--earth-dune);  /* grouped list backdrop behind --bg-page rows (iOS inset-grouped lists) */
   --bg-dark:        var(--earth-soil);
 
   --accent:         var(--trail-clay);
@@ -186,6 +187,7 @@
   --bg-page:        var(--earth-soil);   /* page */
   --bg-secondary:   var(--earth-bark);   /* raised surface */
   --bg-3:           var(--earth-bark-raise); /* code / chip */
+  --bg-grouped:     rgb(60, 42, 28);         /* soil/bark midpoint: one quiet step above --bg-page rows */
 
   --border:         var(--earth-bark-raise);
   --border-subtle:  rgba(245, 241, 232, 0.15);

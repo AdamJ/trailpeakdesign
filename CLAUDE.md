@@ -58,6 +58,7 @@ Dark mode is a `.dark` class block in `colors_and_type.css` — it remaps semant
   - `--fg-inverse` on `--bg-dark` is a light-mode pairing. In dark mode both resolve to soil (1:1); use `--fg-primary` on `--bg-dark` there.
   - Dark `--focus-ring` (clay) is 3.02:1 on `--bg-secondary` and 2.33:1 on `--bg-3`. Keep focusable controls off `--bg-3` in dark mode.
   - Dark `--border` (1.78:1 on soil) is decorative. Do not use it as the only boundary of an input.
+  - Grouped lists put rows on `--bg-page` over `--bg-grouped`, never over `--bg-3`. Every text role, including `--fg-muted`, passes on `--bg-grouped` in both themes. Its dark value is a literal `rgb(60, 42, 28)` on the semantic token; do not promote it to a palette color.
 - **Focus and motion:** a global `:focus-visible` ring uses `--focus-ring`; do not set `outline: none` without a replacement. `colors_and_type.css` includes a `prefers-reduced-motion` block.
 - **Fonts:** always loaded from `fonts/` locally via the `@font-face` blocks in `colors_and_type.css`. Do not add a Google Fonts `@import`.
 
