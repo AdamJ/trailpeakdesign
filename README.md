@@ -63,7 +63,7 @@ The Figma pseudocode was the source of truth for colors, type, spacing, and comp
 Every screen sits on a cream (`#F5F1E8 / earth-sand`) with deeper browns for text and borders and a single burnt-orange accent (`#D35F3D / trail-clay`) for interaction. Green (`#5A6B4F / trail-moss`) is a secondary accent reserved for subdued navigation elements, code outlines, and secondary-button shadows. Black is avoided — the darkest ink is `#2D1F12 / earth-soil`, a near-black brown that feels warmer on cream.
 
 **Error / destructive — `trail-rust`.**
-`#9B2A20 / trail-rust` (lightened to `#F08876` in dark mode) is the system's error/destructive color — brick red, in the same warm-red family as trail-clay/trail-ember but desaturated and dark enough to pass WCAG AA on cream (6.78:1) and with cream/soil text on it. Bound to `--danger` / `--danger-foreground`. Use for destructive buttons, form-field errors, and inline error text.
+`#8F1D15 / trail-rust` (lightened to `#F08876` in dark mode) is the system's error/destructive color: brick red, in the same warm-red family as trail-clay/trail-ember but desaturated and dark enough to pass WCAG AA on cream (7.91:1), dune (6.58:1), and tan (4.59:1), and with cream/soil text on it. Bound to `--danger` / `--danger-foreground`. Use for destructive buttons, form-field errors, and inline error text.
 
 **Dark mode.**
 Add `class="dark"` to `<html>` (or any ancestor) to flip the semantic tokens (`--fg-*`, `--bg-*`, `--border*`, `--danger*`) to their dark-mode values, defined in the `.dark` block of `colors_and_type.css`. Two neutrals exist solely for dark surfaces:
@@ -72,6 +72,9 @@ Add `class="dark"` to `<html>` (or any ancestor) to flip the semantic tokens (`-
 - `earth-bark-raise` (`#5E4432`) — `--bg-3` and `--border` in dark mode; a half-step lighter than `earth-bark` for visible elevation without a new hue.
 
 Brand accents (`trail-clay`, `trail-ember`, `trail-moss`) stay constant across themes. This mirrors the dark theme already shipped in `shadcn/theme.css`.
+
+**Contrast pairings (WCAG 2.2 AA).**
+Every semantic text pair is checked at 4.5:1 and every focus, border, and control pair at 3:1, in both themes, by `scripts/check-token-contrast.mjs`. Accent text has a home surface. `--accent-strong` (`#A73F22 / trail-ember`) is body-text safe on `--bg-page` (5.52:1) and `--bg-secondary` (4.59:1) in light mode, and it is also the light focus ring (3.20:1 even on `--bg-3`). `--accent-alt-text` resolves to `trail-sage` (`#88AB96`) in dark mode, which reads at 6.31:1 on soil and 4.59:1 on bark. `--bg-3` is a chip and code surface for `--fg-primary` and `--fg-secondary` only: muted, accent, and dark-mode danger text all drop below 4.5:1 on it.
 
 **Backgrounds.**
 

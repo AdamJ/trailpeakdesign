@@ -220,3 +220,7 @@
   margin: 0;
   accent-color: var(--accent-strong);
 }
+/* Dark: ember is 2.57:1 on soil, below the 3:1 non-text minimum; clay is 4.16:1 */
+.dark .tp-check input {
+  accent-color: var(--accent);
+}
