@@ -51,10 +51,12 @@ Dark mode is a `.dark` class block in `colors_and_type.css` — it remaps semant
 - **Icons:** Phosphor Icons via CDN (`https://unpkg.com/@phosphor-icons/web`). No inline SVGs, no Unicode substitutes. Documented exception: `ui_kits/ios_app/ios-frame.jsx` draws iOS status-bar glyphs inline.
 - **Blur:** only `backdrop-filter` on `.tp-btn--outline`, and the blurred/inset shadows in `ui_kits/ios_app/ios-frame.jsx` that mimic the device bezel. Nothing else.
 - **Contrast pairing rules (AA, verified for both themes):**
-  - `--fg-muted` is not allowed on `--bg-3` in light mode (3.26:1). Use `--fg-secondary`.
-  - `--danger` text is not allowed on `--bg-3` in dark mode (3.61:1).
-  - `--accent` (clay) is for fills, large text and non-text only (3.40:1 on sand). Use `--accent-strong` for body text.
-  - 12–14px accent-alt text uses `--accent-alt-text`, not `--accent-alt`.
+  - `--bg-3` carries `--fg-primary` and `--fg-secondary` text only. In light mode `--fg-muted` is 3.26:1 and `--accent-alt-text` is 3.52:1 on it; in dark mode `--danger` is 3.61:1 and `--accent-alt-text` is 3.46:1.
+  - `--accent` (clay) is for fills, large text and non-text only (3.40:1 on sand, 2.83:1 on dune). Use `--accent-strong` for body text (5.52:1 on sand, 4.59:1 on dune). Clay large text belongs on `--bg-page` only.
+  - `--accent-strong` (ember) is light-mode text only: it is 2.57:1 on soil, so dark-mode controls that need an accent (checkbox `accent-color`) use `--accent` instead.
+  - 12–14px accent-alt text uses `--accent-alt-text`, not `--accent-alt`. Dark `--accent-alt` (moss) is 2.77:1 on soil: fill only.
+  - `--fg-inverse` on `--bg-dark` is a light-mode pairing. In dark mode both resolve to soil (1:1); use `--fg-primary` on `--bg-dark` there.
+  - Dark `--focus-ring` (clay) is 3.02:1 on `--bg-secondary` and 2.33:1 on `--bg-3`. Keep focusable controls off `--bg-3` in dark mode.
   - Dark `--border` (1.78:1 on soil) is decorative. Do not use it as the only boundary of an input.
 - **Focus and motion:** a global `:focus-visible` ring uses `--focus-ring`; do not set `outline: none` without a replacement. `colors_and_type.css` includes a `prefers-reduced-motion` block.
 - **Fonts:** always loaded from `fonts/` locally via the `@font-face` blocks in `colors_and_type.css`. Do not add a Google Fonts `@import`.

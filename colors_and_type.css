@@ -64,11 +64,11 @@
   --earth-bark-raise: rgb(94, 68, 50); /* half-step lighter than earth-bark — dark elevation step */
 
   --trail-moss:     rgb(90, 107, 79);  /* muted forest green */
-  --trail-sage:     rgb(134, 169, 148);/* lighter sage accent */
+  --trail-sage:     rgb(136, 171, 150);/* lighter sage accent; AA text on soil and bark (dark accent-alt-text) */
   --trail-moss-deep: rgb(80, 95, 70);  /* darker moss — AA text on sand and dune */
   --trail-clay:     rgb(211, 95, 61);  /* burnt orange / trail marker */
-  --trail-ember:    rgb(179, 74, 45);  /* deeper clay — primary button */
-  --trail-rust:     rgb(155, 42, 32);  /* brick red — error/danger (light) */
+  --trail-ember:    rgb(167, 63, 34);  /* deeper clay — primary button; AA text on sand and dune */
+  --trail-rust:     rgb(143, 29, 21);  /* brick red — error/danger (light); AA text on sand, dune and tan */
   --trail-rust-light: rgb(240, 136, 118); /* lightened rust — error/danger (dark); AA on soil and bark */
 
   --earth-stone-light: rgb(150, 138, 128); /* lightened stone — muted text on dark surfaces */
@@ -103,7 +103,7 @@
   --accent-alt:     var(--trail-moss);
   --accent-alt-text: var(--trail-moss-deep); /* text-safe accent-alt; use for 12-14px text */
 
-  --focus-ring:     var(--trail-ember); /* 4.74:1 on sand */
+  --focus-ring:     var(--trail-ember); /* 5.52:1 on sand, 4.59:1 on dune, 3.20:1 on tan */
   --accent-foreground: var(--earth-sand); /* text on --accent-strong fills; stays light in dark mode */
   --shadow-ink:     var(--earth-bark);  /* offset shadow + button border color */
   --input-border:   var(--border);      /* form-control border */
@@ -191,7 +191,7 @@
 
   --danger:            var(--trail-rust-light);
   --accent-alt-text:   var(--trail-sage);
-  --focus-ring:        var(--trail-clay);   /* 4.16:1 on soil */
+  --focus-ring:        var(--trail-clay);   /* 4.16:1 on soil, 3.02:1 on bark */
   --shadow-ink:        var(--earth-bark-raise);
   --input-border:      var(--fg-muted);     /* dark --border is too faint for controls */
   --danger-foreground: var(--earth-soil);

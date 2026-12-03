@@ -175,7 +175,9 @@
         "--fs-14",
         "--space-2"
       ],
-      "darkTokens": []
+      "darkTokens": [
+        "--accent"
+      ]
     }
   }
 }
