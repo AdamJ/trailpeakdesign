@@ -15,6 +15,7 @@ Trail Peak supports a small family of surfaces built and maintained by Adam Joli
   - [previews](/PREVIEWS.md)
 - **Companion iOS apps** — Time Tracker Pro, The Magic Collection, etc. Same color / type foundations, native controls.
   - [iOS](/ui_kits/ios_app/index.html)
+  - SwiftUI package: [BrimfieldUI](https://github.com/AdamJ/brimfield-ui) generates its core colors from `tokens.json`
 - **Social / share cards** — 1600×1200 posters using display type and product screenshots.
 - **Shadcn/ui apps** — Tailwind v4 web apps built on shadcn/ui components.
   - [theme](/shadcn/theme.css) · [docs](/shadcn/README.md) · [preview](/preview/shadcn-theme.html)

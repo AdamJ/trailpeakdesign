@@ -23,4 +23,6 @@ Five app screens + native controls showcase:
 
 Plus a **Controls** tab showcasing all native iOS controls in Trail Peak brand style.
 
+This kit is a visual reference built from JSX mocks, not shipping code. The production SwiftUI implementation is [BrimfieldUI](https://github.com/AdamJ/brimfield-ui), which generates its core colors from this repo's `tokens.json`.
+
 Uses the `ios_frame.jsx` starter (device bezel, status bar, dynamic island, home indicator) and overrides the content with Trail Peak's earthen palette, Playfair serif headings, and signature offset shadow cards.
