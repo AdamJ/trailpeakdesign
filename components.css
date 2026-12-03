@@ -26,7 +26,7 @@
 .tp-row { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-4); }
 
 /* ---------- Button ---------- */
-/** @use Buttons: 4px border and offset shadow; hover and press collapse the shadow and move 2px. Variants: primary, secondary, danger, outline, icon, social. .is-hover forces the hover look for specimens */
+/** @use Buttons: 4px border and offset shadow; hover and press collapse the shadow and move 2px. Variants: primary, secondary, danger, outline, icon, social; --sm is the 14px size. .is-hover forces the hover look for specimens */
 .tp-btn {
   display: inline-flex;
   align-items: center;
@@ -140,21 +140,154 @@
   color: var(--accent-foreground);
 }
 
+/* Small: 14px label, 8px block padding; combine with any variant */
+.tp-btn--sm {
+  font-size: var(--fs-14);
+  padding: var(--space-2) var(--space-6);
+}
+
+/* ---------- Link ---------- */
+/** @use Standalone text link (Figma btn-link): moss-deep underline; hover shifts to --fg-secondary */
+.tp-link {
+  font-size: var(--fs-14);
+  font-weight: 600;
+  color: var(--accent-alt-text);
+  text-decoration: underline 1px;
+  text-underline-offset: 3px;
+  transition: color var(--dur-fast) var(--ease-trail),
+    text-decoration-color var(--dur-fast) var(--ease-trail);
+}
+.tp-link:hover,
+.tp-link.is-hover {
+  color: var(--fg-secondary);
+  text-decoration-color: var(--border);
+}
+
+/* ---------- Badge list ---------- */
+/** @use List of badges: wrapping row with --space-1 gap, no bullets */
+.tp-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
 /* ---------- Card ---------- */
-/** @use Surface: 1px border, --radius-xl, 8px offset shadow (12px on hover); pair with .tp-stack for content */
+/** @use Surface: 1px border, --radius-xl, 8px offset shadow (12px on hover); pair with .tp-stack for content. Direct-child header/footer get dividers. Variants: compact, sand, callout, layered, showcase, image */
 .tp-card {
   --tp-card-shadow: var(--shadow-deep);
+  --tp-card-offset: 8px;
   background: var(--bg-page);
   border: 1px solid var(--border);
   border-radius: var(--radius-xl);
-  box-shadow: 8px 8px 0 0 var(--tp-card-shadow);
+  box-shadow: var(--tp-card-offset) var(--tp-card-offset) 0 0 var(--tp-card-shadow);
   padding: var(--space-6);
   transition: box-shadow var(--dur-med) var(--ease-trail);
 }
-.tp-card:hover { box-shadow: 12px 12px 0 0 var(--tp-card-shadow); }
+.tp-card:hover,
+.tp-card.is-hover { --tp-card-offset: 12px; }
 .dark .tp-card {
   --tp-card-shadow: var(--earth-bark-raise);
   background: var(--bg-secondary);
+}
+
+/* Regions: header = title + bottom divider, footer = top divider + actions */
+.tp-card > header {
+  padding-bottom: var(--space-4);
+  border-bottom: 1px solid var(--border-subtle);
+}
+.tp-card > footer {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-4);
+  padding-top: var(--space-4);
+  border-top: 1px solid var(--border-subtle);
+}
+
+/* Compact (Figma "Simple"): 16px padding */
+.tp-card--compact { padding: var(--space-4); }
+
+/* Sand surface; keep text on --fg-primary/--fg-secondary (--fg-muted fails on --bg-3) */
+.tp-card--sand,
+.dark .tp-card--sand { background: var(--bg-3); }
+
+/* Callout: quote card with a clay border; figure > i + blockquote + figcaption */
+.tp-card--callout {
+  margin: 0;
+  border-color: var(--accent);
+  padding: var(--space-8);
+}
+.tp-card--callout > i {
+  font-size: var(--fs-32);
+  color: var(--accent);
+}
+.tp-card--callout blockquote {
+  margin: var(--space-3) 0 var(--space-2);
+  font-style: italic;
+}
+.tp-card--callout figcaption {
+  font-size: var(--fs-14);
+  font-style: italic;
+  text-align: end;
+}
+
+/* Layered: colored offset band with a bark rim. Showcase = clay band, Image = soft band */
+.tp-card--layered,
+.tp-card--showcase,
+.tp-card--image {
+  --tp-card-offset: 6px;
+  --tp-card-band: var(--accent-alt-text);
+  box-shadow: var(--tp-card-offset) var(--tp-card-offset) 0 0 var(--tp-card-band),
+    var(--tp-card-offset) var(--tp-card-offset) 0 5px var(--shadow-ink);
+}
+.tp-card--showcase { --tp-card-band: var(--accent); }
+.tp-card--image { --tp-card-band: var(--shadow-soft); }
+.tp-card--image:hover,
+.tp-card--image.is-hover,
+.dark .tp-card--image { --tp-card-band: var(--tp-card-shadow); }
+
+/* Media cards: the media region bleeds to the card edges */
+.tp-card:has(> .tp-card-media) {
+  padding: var(--space-4) var(--space-8) var(--space-8);
+  overflow: clip;
+}
+/** @use Media frame holding one img, picture or video. As a card's first child it bleeds to the edges with a 1px divider */
+.tp-card-media {
+  padding: var(--space-1);
+}
+.tp-card > .tp-card-media {
+  margin: calc(var(--space-4) * -1) calc(var(--space-8) * -1) 0;
+  padding: var(--space-3);
+  background: var(--bg-page);
+  border-bottom: 1px solid var(--border);
+}
+.tp-card-media > * {
+  display: block;
+  width: 100%;
+  aspect-ratio: 344 / 150;
+  object-fit: cover;
+  border-radius: var(--radius-xl);
+  background: var(--overlay-paper);
+}
+.tp-card--showcase .tp-card-media {
+  background: linear-gradient(to right, var(--accent-alt), var(--bg-3));
+}
+
+/** @use Two-column row inside a card; collapses to one column under ~12rem per column */
+.tp-card-columns {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr));
+  gap: var(--space-4);
+}
+
+/** @use Heading with a leading Phosphor icon, e.g. h3.tp-h4.tp-heading-icon */
+.tp-heading-icon {
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
 }
 
 /* ---------- Form controls ---------- */
@@ -184,9 +317,8 @@
   color: var(--fg-primary);
   border: 1px solid var(--input-border);
   border-radius: var(--radius-sm);
-  box-shadow: 2px 2px 0 0 var(--shadow-card);
+  box-shadow: 2px 2px 0 0 var(--input-shadow);
 }
-.dark .tp-input { box-shadow: 2px 2px 0 0 var(--earth-bark-raise); }
 .tp-input:focus {
   border-color: var(--trail-clay);
   box-shadow: 2px 2px 0 0 var(--trail-clay);

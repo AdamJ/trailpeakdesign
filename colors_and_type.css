@@ -112,6 +112,7 @@
   --accent-foreground: var(--earth-sand); /* text on --accent-strong fills; stays light in dark mode */
   --shadow-ink:     var(--earth-bark);  /* offset shadow + button border color */
   --input-border:   var(--border);      /* form-control border */
+  --input-shadow:   var(--shadow-card); /* form-control offset shadow */
 
   --border:         var(--earth-bark);
   --border-subtle:  rgba(74, 52, 38, 0.15);
@@ -238,6 +239,7 @@
   --focus-ring:        var(--trail-clay);   /* 4.16:1 on soil, 3.02:1 on bark */
   --shadow-ink:        var(--earth-bark-raise);
   --input-border:      var(--fg-muted);     /* dark --border is too faint for controls */
+  --input-shadow:      var(--earth-bark-raise);
   --danger-foreground: var(--earth-soil);
 
   /* Status, priority, and project colors. The var() entries repeat here so
