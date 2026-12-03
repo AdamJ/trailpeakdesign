@@ -104,6 +104,9 @@
   --accent-alt:     var(--trail-moss);
   --accent-alt-text: var(--trail-moss-deep); /* text-safe accent-alt; use for 12-14px text */
   --accent-control: var(--accent-strong); /* checked checkbox/radio fill */
+  --accent-select:  rgb(2, 101, 156);     /* selection and emphasis in task apps (selected chips, progress); AA text on every page surface */
+  --accent-select-wash: rgb(225, 241, 249); /* selected-state and progress substrate */
+  --accent-select-foreground: var(--earth-sand); /* text on --accent-select fills */
 
   --focus-ring:     var(--trail-ember); /* 5.52:1 on sand, 4.59:1 on dune, 3.20:1 on tan */
   --accent-foreground: var(--earth-sand); /* text on --accent-strong fills; stays light in dark mode */
@@ -229,6 +232,9 @@
   --danger:            var(--trail-rust-light);
   --accent-alt-text:   var(--trail-sage);
   --accent-control:    var(--accent);      /* clay 4.16:1 on soil; ember is 2.57:1 */
+  --accent-select:     rgb(95, 210, 242);
+  --accent-select-wash: rgb(18, 50, 64);
+  --accent-select-foreground: var(--earth-soil);
   --focus-ring:        var(--trail-clay);   /* 4.16:1 on soil, 3.02:1 on bark */
   --shadow-ink:        var(--earth-bark-raise);
   --input-border:      var(--fg-muted);     /* dark --border is too faint for controls */

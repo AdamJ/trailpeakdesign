@@ -33,6 +33,18 @@ p.note{font-size:var(--fs-14);color:var(--fg-secondary);margin:0 0 var(--space-3
 <main>
 <button class="toggle" type="button" onclick="document.documentElement.classList.toggle('dark')">Toggle dark mode</button>
 
+<h2>Selection accent</h2>
+<p class="note">Blue selection and emphasis for task apps. Primary actions stay ember; checked controls stay <code>--accent-control</code>.</p>
+<div class="grid">
+  <div class="surface surface--page">
+    <div class="pills">
+      <span class="pill" style="background:var(--accent-select);color:var(--accent-select-foreground)"><i class="ph ph-check" aria-hidden="true"></i>Selected</span>
+      <span class="pill" style="background:var(--accent-select-wash);color:var(--accent-select)">This week</span>
+      <span class="pill" style="background:var(--accent-select-wash);color:var(--fg-primary)">Wash with --fg-primary</span>
+    </div>
+  </div>
+</div>
+
 <h2>Signal</h2>
 <p class="note">Status and deadline color. Always pair with a glyph and a label. Every tint is AA text on <code>--bg-page</code>, <code>--bg-secondary</code>, and <code>--bg-grouped</code>.</p>
 <div class="grid">
