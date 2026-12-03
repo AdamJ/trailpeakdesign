@@ -432,7 +432,7 @@
         "--bg-grouped",
         "--bg-page",
         "--bg-secondary",
-        "--border",
+        "--border-subtle",
         "--fg-muted",
         "--fg-primary",
         "--focus-ring",
