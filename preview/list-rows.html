@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Trail Peak Design — List Rows</title>
+<link rel="stylesheet" href="../colors_and_type.css">
+<link rel="stylesheet" href="../components.css">
+<style>
+body { margin: 0; }
+.theme { padding: var(--space-6); }
+.grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: var(--space-6); }
+</style>
+</head>
+<body class="tp-page">
+<main class="grid">
+  <section class="theme tp-stack" aria-labelledby="light-title">
+    <h1 class="tp-h3" id="light-title">Grouped list, light</h1>
+    <div class="tp-grouped">
+      <section class="tp-list" aria-labelledby="billing-light light-title">
+        <h2 id="billing-light">Billing</h2>
+        <ul>
+          <li class="tp-list-row">
+            <label class="tp-list-label" for="billable-light">Billable by default<small>New entries start as billable</small></label>
+            <input class="tp-switch" type="checkbox" role="switch" id="billable-light" checked>
+          </li>
+          <li><a class="tp-list-row" href="?go=rate"><span class="tp-list-label">Hourly rate</span><span class="tp-list-detail">$125.00</span><i class="ph ph-caret-right" aria-hidden="true"></i></a></li>
+          <li><a class="tp-list-row is-hover" href="?go=currency"><span class="tp-list-label">Currency (hover)</span><span class="tp-list-detail">USD</span><i class="ph ph-caret-right" aria-hidden="true"></i></a></li>
+          <li><a class="tp-list-row is-focus" href="?go=interval"><span class="tp-list-label">Reminder interval (focus)</span><span class="tp-list-detail">1 hr</span><i class="ph ph-caret-right" aria-hidden="true"></i></a></li>
+        </ul>
+        <p>Rates apply to new entries only.</p>
+      </section>
+      <section class="tp-list" aria-labelledby="export-light light-title">
+        <h2 id="export-light">Export</h2>
+        <ul>
+          <li><button class="tp-list-row" type="button"><span class="tp-list-icon" aria-hidden="true"><i class="ph-fill ph-file-pdf"></i></span><span class="tp-list-label">Export to PDF</span><i class="ph ph-caret-right" aria-hidden="true"></i></button></li>
+          <li><button class="tp-list-row" type="button"><span class="tp-list-icon tp-list-icon--accent" aria-hidden="true"><i class="ph-fill ph-file-csv"></i></span><span class="tp-list-label">Export to CSV<small>Comma separated, UTF-8</small></span><span class="tp-badge">Beta</span><i class="ph ph-caret-right" aria-hidden="true"></i></button></li>
+          <li><button class="tp-list-row" type="button" aria-disabled="true"><span class="tp-list-icon" aria-hidden="true"><i class="ph-fill ph-cloud-arrow-up"></i></span><span class="tp-list-label">Sync to iCloud (disabled)</span></button></li>
+        </ul>
+      </section>
+      <section class="tp-list" aria-label="Account, light">
+        <ul>
+          <li><button class="tp-list-row tp-list-row--danger" type="button"><span class="tp-list-label">Sign out</span></button></li>
+        </ul>
+      </section>
+    </div>
+  </section>
+  <section class="dark tp-page theme tp-stack" aria-labelledby="dark-title">
+    <h2 class="tp-h3" id="dark-title">Grouped list, dark</h2>
+    <div class="tp-grouped">
+      <section class="tp-list" aria-labelledby="billing-dark dark-title">
+        <h3 id="billing-dark">Billing</h3>
+        <ul>
+          <li class="tp-list-row">
+            <label class="tp-list-label" for="billable-dark">Billable by default<small>New entries start as billable</small></label>
+            <input class="tp-switch" type="checkbox" role="switch" id="billable-dark" checked>
+          </li>
+          <li><a class="tp-list-row" href="?go=rate"><span class="tp-list-label">Hourly rate</span><span class="tp-list-detail">$125.00</span><i class="ph ph-caret-right" aria-hidden="true"></i></a></li>
+          <li><a class="tp-list-row is-hover" href="?go=currency"><span class="tp-list-label">Currency (hover)</span><span class="tp-list-detail">USD</span><i class="ph ph-caret-right" aria-hidden="true"></i></a></li>
+          <li><a class="tp-list-row is-focus" href="?go=interval"><span class="tp-list-label">Reminder interval (focus)</span><span class="tp-list-detail">1 hr</span><i class="ph ph-caret-right" aria-hidden="true"></i></a></li>
+        </ul>
+        <p>Rates apply to new entries only.</p>
+      </section>
+      <section class="tp-list" aria-labelledby="export-dark dark-title">
+        <h3 id="export-dark">Export</h3>
+        <ul>
+          <li><button class="tp-list-row" type="button"><span class="tp-list-icon" aria-hidden="true"><i class="ph-fill ph-file-pdf"></i></span><span class="tp-list-label">Export to PDF</span><i class="ph ph-caret-right" aria-hidden="true"></i></button></li>
+          <li><button class="tp-list-row" type="button"><span class="tp-list-icon tp-list-icon--accent" aria-hidden="true"><i class="ph-fill ph-file-csv"></i></span><span class="tp-list-label">Export to CSV<small>Comma separated, UTF-8</small></span><span class="tp-badge">Beta</span><i class="ph ph-caret-right" aria-hidden="true"></i></button></li>
+          <li><button class="tp-list-row" type="button" aria-disabled="true"><span class="tp-list-icon" aria-hidden="true"><i class="ph-fill ph-cloud-arrow-up"></i></span><span class="tp-list-label">Sync to iCloud (disabled)</span></button></li>
+        </ul>
+      </section>
+      <section class="tp-list" aria-label="Account, dark">
+        <ul>
+          <li><button class="tp-list-row tp-list-row--danger" type="button"><span class="tp-list-label">Sign out</span></button></li>
+        </ul>
+      </section>
+    </div>
+  </section>
+</main>
+<script src="https://unpkg.com/@phosphor-icons/web@2.1.1"></script>
+</body>
+</html>

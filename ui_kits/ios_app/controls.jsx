@@ -159,7 +159,7 @@ function Switch({ on }) {
   return (
     <div style={{
       width: 52, height: 30, borderRadius: 15,
-      background: on ? TP.moss : TP.tan,
+      background: on ? 'var(--accent-control)' : TP.dune, // .tp-switch: --accent-control when on
       border: `2px solid ${TP.bark}`,
       position: 'relative', flexShrink: 0,
       transition: 'background .22s cubic-bezier(.22,.61,.36,1)',

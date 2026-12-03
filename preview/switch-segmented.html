@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Trail Peak Design — Switch and Segmented</title>
+<link rel="stylesheet" href="../colors_and_type.css">
+<link rel="stylesheet" href="../components.css">
+<style>
+body { margin: 0; }
+.theme { padding: var(--space-6); }
+.grid > * { align-self: start; }
+.grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: var(--space-6); }
+.tp-row { font-size: var(--fs-14); }
+</style>
+</head>
+<body class="tp-page">
+<main>
+  <section class="theme tp-stack" aria-labelledby="light-title">
+    <h1 class="tp-h3" id="light-title">Switch and segmented, light</h1>
+    <div class="grid">
+      <div class="tp-stack">
+        <h2 class="tp-h4">Switch states</h2>
+        <label class="tp-row"><input class="tp-switch" type="checkbox" role="switch"> Off</label>
+        <label class="tp-row"><input class="tp-switch" type="checkbox" role="switch" checked> On</label>
+        <label class="tp-row"><input class="tp-switch is-hover" type="checkbox" role="switch"> Hover</label>
+        <label class="tp-row"><input class="tp-switch is-focus" type="checkbox" role="switch" checked> Focus visible</label>
+        <label class="tp-row"><input class="tp-switch" type="checkbox" role="switch" disabled> Disabled</label>
+        <label class="tp-row"><input class="tp-switch" type="checkbox" role="switch" checked disabled> Disabled, on</label>
+      </div>
+      <div class="tp-stack">
+        <h2 class="tp-h4">Segmented control</h2>
+        <fieldset class="tp-segmented">
+          <legend>Range</legend>
+          <label><input type="radio" name="range-light" value="day"> Day</label>
+          <label><input type="radio" name="range-light" value="week" checked> Week</label>
+          <label><input type="radio" name="range-light" value="month"> Month</label>
+        </fieldset>
+        <fieldset class="tp-segmented">
+          <legend>Range, forced states</legend>
+          <label class="is-hover"><input type="radio" name="forced-light"> Hover</label>
+          <label class="is-focus"><input type="radio" name="forced-light" checked> Focus</label>
+          <label><input type="radio" name="forced-light" disabled> Disabled</label>
+        </fieldset>
+      </div>
+      <div class="tp-card tp-stack">
+        <h2 class="tp-h4">On a card</h2>
+        <label class="tp-row"><input class="tp-switch" type="checkbox" role="switch" checked> Round to 15 min</label>
+        <fieldset class="tp-segmented">
+          <legend>Billing</legend>
+          <label><input type="radio" name="billing-light" checked> Hourly</label>
+          <label><input type="radio" name="billing-light"> Fixed</label>
+        </fieldset>
+      </div>
+    </div>
+  </section>
+  <section class="dark tp-page theme tp-stack" aria-labelledby="dark-title">
+    <h2 class="tp-h3" id="dark-title">Switch and segmented, dark</h2>
+    <div class="grid">
+      <div class="tp-stack">
+        <h3 class="tp-h4">Switch states</h3>
+        <label class="tp-row"><input class="tp-switch" type="checkbox" role="switch"> Off</label>
+        <label class="tp-row"><input class="tp-switch" type="checkbox" role="switch" checked> On</label>
+        <label class="tp-row"><input class="tp-switch is-hover" type="checkbox" role="switch"> Hover</label>
+        <label class="tp-row"><input class="tp-switch is-focus" type="checkbox" role="switch" checked> Focus visible</label>
+        <label class="tp-row"><input class="tp-switch" type="checkbox" role="switch" disabled> Disabled</label>
+        <label class="tp-row"><input class="tp-switch" type="checkbox" role="switch" checked disabled> Disabled, on</label>
+      </div>
+      <div class="tp-stack">
+        <h3 class="tp-h4">Segmented control</h3>
+        <fieldset class="tp-segmented">
+          <legend>Range</legend>
+          <label><input type="radio" name="range-dark" value="day"> Day</label>
+          <label><input type="radio" name="range-dark" value="week" checked> Week</label>
+          <label><input type="radio" name="range-dark" value="month"> Month</label>
+        </fieldset>
+        <fieldset class="tp-segmented">
+          <legend>Range, forced states</legend>
+          <label class="is-hover"><input type="radio" name="forced-dark"> Hover</label>
+          <label class="is-focus"><input type="radio" name="forced-dark" checked> Focus</label>
+          <label><input type="radio" name="forced-dark" disabled> Disabled</label>
+        </fieldset>
+      </div>
+      <div class="tp-card tp-stack">
+        <h3 class="tp-h4">On a card</h3>
+        <label class="tp-row"><input class="tp-switch" type="checkbox" role="switch" checked> Round to 15 min</label>
+        <fieldset class="tp-segmented">
+          <legend>Billing</legend>
+          <label><input type="radio" name="billing-dark" checked> Hourly</label>
+          <label><input type="radio" name="billing-dark"> Fixed</label>
+        </fieldset>
+      </div>
+    </div>
+  </section>
+</main>
+</body>
+</html>

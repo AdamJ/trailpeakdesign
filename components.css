@@ -315,3 +315,473 @@
   font-weight: 600;
   color: var(--fg-primary);
 }
+
+/* ---------- Badge ---------- */
+/** @use Non-interactive status label: pill, 1px border, 12px semibold. Variants: accent, alt (moss), outline, danger. Optional leading Phosphor icon; never the only cue for status */
+.tp-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  padding: var(--space-1) var(--space-3);
+  font-family: var(--font-sans);
+  font-size: var(--fs-12);
+  font-weight: 600;
+  line-height: 1.2;
+  white-space: nowrap;
+  background: var(--bg-secondary);
+  color: var(--fg-primary);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-pill);
+}
+.tp-badge i { font-size: var(--fs-14); }
+.tp-badge--accent {
+  background: var(--accent-strong);
+  color: var(--accent-foreground);
+  border-color: var(--shadow-ink);
+}
+.tp-badge--alt {
+  background: var(--accent-alt);
+  color: var(--accent-foreground);
+  border-color: var(--accent-alt);
+}
+.tp-badge--outline {
+  background: transparent;
+  color: var(--fg-secondary);
+}
+.tp-badge--danger {
+  background: var(--danger);
+  color: var(--danger-foreground);
+  border-color: var(--danger);
+}
+
+/* ---------- Grouped list ---------- */
+/** @use Grouped-list backdrop (iOS inset grouped): --bg-grouped fill behind one or more .tp-list sections */
+.tp-grouped {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-6);
+  padding: var(--space-4);
+  background: var(--bg-grouped);
+}
+
+/** @use One grouped-list section: an optional heading, a ul of .tp-list-row items on --bg-page, and an optional p footer */
+.tp-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+.tp-list > :is(h2, h3, h4) {
+  margin: 0;
+  padding-inline: var(--space-4);
+  font-family: var(--font-sans);
+  font-size: var(--fs-12);
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--fg-secondary);
+}
+.tp-list > p {
+  margin: 0;
+  padding-inline: var(--space-4);
+  font-size: var(--fs-12);
+  color: var(--fg-secondary);
+}
+.tp-list > ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  background: var(--bg-page);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+}
+/* Separator: inset to the text column, like iOS */
+.tp-list > ul > li + li { position: relative; }
+.tp-list > ul > li + li::before {
+  content: "";
+  position: absolute;
+  inset-block-start: 0;
+  inset-inline: var(--tp-list-inset, var(--space-4)) 0;
+  border-top: 1px solid var(--border-subtle);
+  pointer-events: none;
+  z-index: 1;
+}
+.tp-list > ul > li:has(.tp-list-icon) {
+  --tp-list-inset: calc(var(--space-4) + 28px + var(--space-3));
+}
+
+/** @use Row inside a .tp-list ul: 44px minimum, slots in order .tp-list-icon, .tp-list-label, .tp-list-detail, then a trailing ph-caret-right or .tp-switch. On an a or button it gets hover and focus */
+.tp-list-row {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 44px;
+  padding: var(--space-2) var(--space-4);
+  margin: 0;
+  background: transparent;
+  border: 0;
+  font-family: var(--font-sans);
+  font-size: var(--fs-16);
+  font-weight: 400;
+  line-height: 1.3;
+  text-align: start;
+  text-decoration: none;
+  color: var(--fg-primary);
+}
+.tp-list-row > .ph-caret-right {
+  flex: none;
+  font-size: var(--fs-14);
+  color: var(--fg-muted);
+}
+a.tp-list-row,
+button.tp-list-row,
+label.tp-list-row { cursor: pointer; }
+a.tp-list-row:hover,
+button.tp-list-row:hover,
+.tp-list-row.is-hover {
+  background: var(--bg-secondary);
+}
+/* Inset ring: the ul clips overflow, so an outside outline would be cut off */
+a.tp-list-row:focus-visible,
+button.tp-list-row:focus-visible,
+.tp-list-row.is-focus {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: -2px;
+}
+.tp-list-row[aria-disabled="true"] {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+.tp-list-row--danger { color: var(--danger); }
+
+/** @use Leading 28px icon tile in a .tp-list-row; holds one Phosphor icon on --accent-alt (moss) unless the row sets another fill */
+.tp-list-icon {
+  flex: none;
+  display: grid;
+  place-content: center;
+  width: 28px;
+  height: 28px;
+  border-radius: var(--radius-sm);
+  background: var(--accent-alt);
+  color: var(--accent-foreground);
+  font-size: var(--fs-16);
+}
+.tp-list-icon--accent { background: var(--accent-strong); }
+
+/** @use Title column of a .tp-list-row; grows to fill. An optional small inside is the subtitle */
+.tp-list-label {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.tp-list-label small {
+  font-size: var(--fs-12);
+  color: var(--fg-muted);
+}
+
+/** @use Trailing value in a .tp-list-row (for example a rate or count), before the chevron */
+.tp-list-detail {
+  flex: none;
+  font-size: var(--fs-14);
+  color: var(--fg-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---------- Switch ---------- */
+/** @use On or off setting: input type=checkbox role=switch with a visible label; 48x28 track, --accent-control when on. Space toggles. .is-hover and .is-focus force those looks for specimens */
+.tp-switch {
+  appearance: none;
+  flex: none;
+  position: relative;
+  box-sizing: border-box;
+  width: 48px;
+  height: 28px;
+  margin: 0;
+  background: var(--bg-secondary);
+  border: 1px solid var(--input-border);
+  border-radius: var(--radius-pill);
+  box-shadow: 2px 2px 0 0 var(--shadow-card);
+  cursor: pointer;
+  transition: background-color var(--dur-fast) var(--ease-trail),
+    border-color var(--dur-fast) var(--ease-trail);
+}
+.dark .tp-switch { box-shadow: 2px 2px 0 0 var(--earth-bark-raise); }
+.tp-switch::before {
+  content: "";
+  position: absolute;
+  inset-block-start: 3px;
+  inset-inline-start: 3px;
+  box-sizing: border-box;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: var(--bg-page);
+  border: 1px solid var(--input-border);
+  transition: transform var(--dur-med) var(--ease-trail);
+}
+.tp-switch:hover:not(:disabled),
+.tp-switch.is-hover { border-color: var(--accent-control); }
+.tp-switch:checked {
+  background: var(--accent-control);
+  border-color: var(--accent-control);
+}
+.tp-switch:checked::before {
+  transform: translateX(20px);
+  background: var(--accent-foreground);
+  border-color: var(--accent-foreground);
+}
+.tp-switch:dir(rtl):checked::before { transform: translateX(-20px); }
+.tp-switch.is-focus {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 2px;
+}
+.tp-switch:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+@media (forced-colors: active) {
+  .tp-switch { border-color: ButtonText; }
+  .tp-switch::before { background: ButtonText; border-color: ButtonText; }
+  .tp-switch:checked { background: Highlight; border-color: Highlight; }
+  .tp-switch:checked::before { background: HighlightText; border-color: HighlightText; }
+}
+
+/* ---------- Segmented control ---------- */
+/** @use Single choice among 2 to 5 short options: a fieldset of label+radio segments; arrow keys move the choice. Selected segment is --accent-strong with a bordered thumb. For switching views, use tabs instead */
+.tp-segmented {
+  display: flex;
+  gap: 2px;
+  margin: 0;
+  padding: 2px;
+  min-width: 0;
+  background: var(--bg-secondary);
+  border: 1px solid var(--input-border);
+  border-radius: var(--radius-md);
+  box-shadow: 2px 2px 0 0 var(--shadow-card);
+}
+.dark .tp-segmented { box-shadow: 2px 2px 0 0 var(--earth-bark-raise); }
+.tp-segmented legend {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+.tp-segmented label {
+  position: relative;
+  flex: 1 1 0;
+  display: grid;
+  place-content: center;
+  min-height: 32px;
+  padding: var(--space-1) var(--space-3);
+  font-family: var(--font-sans);
+  font-size: var(--fs-14);
+  font-weight: 600;
+  line-height: 1.2;
+  text-align: center;
+  color: var(--fg-primary);
+  border: 1px solid transparent;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  transition: background-color var(--dur-fast) var(--ease-trail);
+}
+/* The radio stays in the accessibility tree and keyboard order; it is drawn by its label */
+.tp-segmented input {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  opacity: 0;
+  cursor: inherit;
+}
+.tp-segmented label:hover,
+.tp-segmented label.is-hover { background: var(--bg-3); }
+.tp-segmented label:has(input:checked) {
+  background: var(--accent-strong);
+  color: var(--accent-foreground);
+  border-color: var(--input-border);
+}
+.tp-segmented label:has(input:focus-visible),
+.tp-segmented label.is-focus {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 1px;
+}
+.tp-segmented label:has(input:disabled) {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+@media (forced-colors: active) {
+  .tp-segmented label:has(input:checked) { background: Highlight; color: HighlightText; }
+}
+
+/* ---------- Navigation ---------- */
+/** @use Top bar: header with a brand link, a nav ul of links (aria-current="page" marks the current one with an --accent-control bar), and optional trailing actions. Links scroll sideways on narrow screens */
+.tp-navbar {
+  display: flex;
+  align-items: center;
+  gap: var(--space-6);
+  padding: var(--space-3) var(--space-6);
+  background: var(--bg-page);
+  color: var(--fg-primary);
+  border-bottom: 1px solid var(--border-subtle);
+}
+.tp-navbar > a:first-child {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  flex: none;
+  font-family: var(--font-serif);
+  font-size: var(--fs-20);
+  font-weight: 700;
+  color: inherit;
+  text-decoration: none;
+}
+.tp-navbar > a:first-child img { width: 28px; height: 28px; }
+.tp-navbar nav {
+  flex: 1;
+  min-width: 0;
+  overflow-x: auto;
+}
+.tp-navbar ul {
+  display: flex;
+  gap: var(--space-1);
+  margin: 0;
+  padding: var(--space-1);
+  list-style: none;
+}
+.tp-navbar ul a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 var(--space-3);
+  font-size: var(--fs-16);
+  white-space: nowrap;
+  color: var(--fg-primary);
+  text-decoration: none;
+  border-radius: var(--radius-sm);
+  box-shadow: inset 0 -2px 0 0 transparent;
+}
+.tp-navbar ul a:hover,
+.tp-navbar ul a.is-hover { background: var(--bg-secondary); }
+.tp-navbar ul a[aria-current="page"] {
+  font-weight: 600;
+  box-shadow: inset 0 -3px 0 0 var(--accent-control);
+}
+
+/** @use App layout for .tp-appnav: content above a bottom tab bar on compact widths, sidebar beside content from 768px. Put .tp-appnav first and the content element second */
+.tp-app {
+  display: grid;
+  grid-template-rows: 1fr auto;
+  min-height: 100dvh;
+  background: var(--bg-page);
+}
+.tp-app > .tp-appnav { grid-row: 2; position: sticky; bottom: 0; }
+@media (min-width: 768px) {
+  .tp-app {
+    grid-template-columns: 240px 1fr;
+    grid-template-rows: 1fr;
+  }
+  .tp-app > .tp-appnav { grid-row: 1; grid-column: 1; }
+}
+
+/** @use App sections nav: a nav with a ul of icon+label links, aria-current="page" on the current one. Inside .tp-app: tab bar below 768px, sidebar from 768px. --tabbar keeps the tab bar; --sidebar gives a standalone nav the sidebar from 768px */
+.tp-appnav {
+  background: var(--bg-page);
+  color: var(--fg-primary);
+  border-top: 1px solid var(--border);
+  padding-bottom: env(safe-area-inset-bottom, 0);
+}
+.tp-appnav ul {
+  display: flex;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.tp-appnav li { flex: 1 1 0; min-width: 0; }
+.tp-appnav a {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  min-height: 52px;
+  padding: var(--space-2) var(--space-1);
+  font-size: var(--fs-12);
+  font-weight: 400;
+  color: var(--fg-muted);
+  text-decoration: none;
+}
+.tp-appnav a i { font-size: var(--fs-24); }
+/* Current: label and icon go to --fg-primary, weight 600, filled icon, and an --accent-control bar */
+.tp-appnav a[aria-current="page"] {
+  color: var(--fg-primary);
+  font-weight: 600;
+}
+.tp-appnav a[aria-current="page"]::before {
+  content: "";
+  position: absolute;
+  inset-block-start: 0;
+  inset-inline: 30%;
+  height: 3px;
+  border-radius: 0 0 var(--radius-xs) var(--radius-xs);
+  background: var(--accent-control);
+}
+.tp-appnav a:hover,
+.tp-appnav a.is-hover { color: var(--fg-primary); }
+.tp-appnav a:focus-visible,
+.tp-appnav a.is-focus {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: -2px;
+}
+
+/* Sidebar: iPadOS regular width. Inside .tp-app it switches automatically;
+   --sidebar opts a standalone nav in, --tabbar keeps the tab bar */
+@media (min-width: 768px) {
+  .tp-app > .tp-appnav:not(.tp-appnav--tabbar),
+  .tp-appnav--sidebar {
+    position: static;
+    border-top: 0;
+    border-inline-end: 1px solid var(--border);
+    background: var(--bg-grouped);
+    padding: var(--space-4) var(--space-3);
+  }
+  .tp-app > .tp-appnav:not(.tp-appnav--tabbar) ul,
+  .tp-appnav--sidebar ul { flex-direction: column; gap: var(--space-1); }
+  .tp-app > .tp-appnav:not(.tp-appnav--tabbar) li,
+  .tp-appnav--sidebar li { flex: none; }
+  .tp-app > .tp-appnav:not(.tp-appnav--tabbar) a,
+  .tp-appnav--sidebar a {
+    flex-direction: row;
+    justify-content: flex-start;
+    gap: var(--space-3);
+    min-height: 44px;
+    padding: 0 var(--space-3);
+    font-size: var(--fs-16);
+    color: var(--fg-primary);
+    border: 1px solid transparent;
+    border-radius: var(--radius-sm);
+  }
+  .tp-app > .tp-appnav:not(.tp-appnav--tabbar) a i,
+  .tp-appnav--sidebar a i { font-size: var(--fs-20); }
+  .tp-app > .tp-appnav:not(.tp-appnav--tabbar) a:hover,
+  .tp-appnav--sidebar a:hover,
+  .tp-appnav--sidebar a.is-hover { background: var(--bg-secondary); }
+  .tp-app > .tp-appnav:not(.tp-appnav--tabbar) a[aria-current="page"],
+  .tp-appnav--sidebar a[aria-current="page"] {
+    background: var(--bg-page);
+    border-color: var(--input-border);
+  }
+  .tp-app > .tp-appnav:not(.tp-appnav--tabbar) a[aria-current="page"]::before,
+  .tp-appnav--sidebar a[aria-current="page"]::before {
+    inset-block: 25%;
+    inset-inline: 0 auto;
+    width: 3px;
+    height: auto;
+    border-radius: 0 var(--radius-xs) var(--radius-xs) 0;
+  }
+}
