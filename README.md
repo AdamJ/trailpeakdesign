@@ -74,6 +74,15 @@ Add `class="dark"` to `<html>` (or any ancestor) to flip the semantic tokens (`-
 
 `--bg-grouped` is the backdrop behind grouped lists, where rows sit on `--bg-page` (the iOS inset-grouped pattern). It is dune in light mode and `rgb(60, 42, 28)` in dark mode, the midpoint of soil and bark, so rows separate from the backdrop by one quiet step (1.20:1 light, 1.17:1 dark) instead of the stronger jump to `--bg-3`. The dark value is a literal on the semantic token rather than a new palette color. Muted text clears 4.5:1 on it in both themes, so section headers and footers can use `--fg-muted`.
 
+**Status, priority, and project colors.**
+Task-tracking apps (TaskStat and the rest of the BrimfieldUI family) need more hues than an earth palette offers, so this layer is the one place cool colors appear. It has three parts, and none of them carries meaning by color alone.
+
+- `--signal-*` marks status (`todo`, `in-progress`, `done`, `blocked`) and deadline health (`overdue`, `due-today`, `due-soon`, `later`). Neutral states reuse `--fg-muted` and `--fg-secondary`, blocked is ember in light mode, and overdue is `--danger`. Each tint is AA text on `--bg-page`, `--bg-secondary`, and `--bg-grouped` in both themes, and `--signal-foreground` labels a filled pill.
+- `--priority-*` is a single-hue brown ramp (`low`, `medium`, `high`, `urgent`) for a four-segment meter on `--priority-track`. It is non-text only and always sits next to a text label.
+- `--project-*` gives six identity hues (`azure`, `teal`, `violet`, `rose`, `amber`, `moss`), each with a `-wash` substrate that keeps primary and secondary text above 4.5:1.
+
+Specimens live in `preview/colors-status.html`.
+
 Brand accents (`trail-clay`, `trail-ember`, `trail-moss`) stay constant across themes. This mirrors the dark theme already shipped in `shadcn/theme.css`.
 
 **Contrast pairings (WCAG 2.2 AA).**

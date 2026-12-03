@@ -26,6 +26,7 @@ A list of preview components and elements, viewable in the browser.
 - [Primary](/preview/colors-primary.html)
 - [Neutral](/preview/colors-neutral.html)
 - [Semantic](/preview/colors-semantic.html)
+- [Status, priority, and project](/preview/colors-status.html)
 
 ## Type
 
