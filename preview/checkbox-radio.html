@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Trail Peak Design — Checkbox and Radio</title>
+<link rel="stylesheet" href="../colors_and_type.css">
+<link rel="stylesheet" href="../components.css">
+<style>
+body { margin: 0; }
+.theme { padding: var(--space-6); }
+.grid > * { align-self: start; }
+.grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: var(--space-6); }
+</style>
+</head>
+<body class="tp-page">
+<main>
+  <section class="theme tp-stack" aria-labelledby="light-title">
+    <h1 class="tp-h3" id="light-title">Checkbox and radio, light</h1>
+    <div class="grid">
+      <div class="tp-stack">
+        <h2 class="tp-h4">Checkbox states</h2>
+        <label class="tp-check"><input type="checkbox"> Unchecked</label>
+        <label class="tp-check"><input type="checkbox" checked> Checked</label>
+        <label class="tp-check"><input type="checkbox" data-indeterminate> Indeterminate</label>
+        <label class="tp-check is-hover"><input type="checkbox"> Hover</label>
+        <label class="tp-check is-focus"><input type="checkbox" checked> Focus visible</label>
+        <label class="tp-check"><input type="checkbox" disabled> Disabled</label>
+        <label class="tp-check"><input type="checkbox" checked disabled> Disabled, checked</label>
+        <div class="tp-field">
+          <label class="tp-check"><input type="checkbox" aria-invalid="true" aria-describedby="terms-error-light"> I accept the terms</label>
+          <span class="tp-error" id="terms-error-light" role="alert"><i class="ph ph-warning-circle" aria-hidden="true"></i>Accept the terms to continue.</span>
+        </div>
+      </div>
+      <div class="tp-stack">
+        <h2 class="tp-h4">Radio states</h2>
+        <fieldset class="tp-check-group" role="radiogroup">
+          <legend>Billing</legend>
+          <label class="tp-check"><input type="radio" name="billing-light"> Unchecked</label>
+          <label class="tp-check"><input type="radio" name="billing-light" checked> Checked</label>
+          <label class="tp-check is-hover"><input type="radio" name="billing-light"> Hover</label>
+          <label class="tp-check is-focus"><input type="radio" name="billing-light"> Focus visible</label>
+          <label class="tp-check"><input type="radio" name="billing-light" disabled> Disabled</label>
+        </fieldset>
+        <fieldset class="tp-check-group" role="radiogroup" aria-invalid="true" aria-describedby="plan-error-light">
+          <legend>Plan</legend>
+          <label class="tp-check"><input type="radio" name="plan-light"> Monthly</label>
+          <label class="tp-check"><input type="radio" name="plan-light"> Yearly</label>
+          <span class="tp-error" id="plan-error-light" role="alert"><i class="ph ph-warning-circle" aria-hidden="true"></i>Choose a plan.</span>
+        </fieldset>
+      </div>
+      <div class="tp-card tp-stack">
+        <h2 class="tp-h4">On a card</h2>
+        <fieldset class="tp-check-group">
+          <legend>Notify me about</legend>
+          <label class="tp-check"><input type="checkbox" data-indeterminate> All projects</label>
+          <label class="tp-check"><input type="checkbox" checked> Trail Peak</label>
+          <label class="tp-check"><input type="checkbox"> Brimfield Labs</label>
+        </fieldset>
+      </div>
+    </div>
+  </section>
+
+  <section class="dark tp-page theme tp-stack" aria-labelledby="dark-title">
+    <h2 class="tp-h3" id="dark-title">Checkbox and radio, dark</h2>
+    <div class="grid">
+      <div class="tp-stack">
+        <h3 class="tp-h4">Checkbox states</h3>
+        <label class="tp-check"><input type="checkbox"> Unchecked</label>
+        <label class="tp-check"><input type="checkbox" checked> Checked</label>
+        <label class="tp-check"><input type="checkbox" data-indeterminate> Indeterminate</label>
+        <label class="tp-check is-hover"><input type="checkbox"> Hover</label>
+        <label class="tp-check is-focus"><input type="checkbox" checked> Focus visible</label>
+        <label class="tp-check"><input type="checkbox" disabled> Disabled</label>
+        <label class="tp-check"><input type="checkbox" checked disabled> Disabled, checked</label>
+        <div class="tp-field">
+          <label class="tp-check"><input type="checkbox" aria-invalid="true" aria-describedby="terms-error-dark"> I accept the terms</label>
+          <span class="tp-error" id="terms-error-dark" role="alert"><i class="ph ph-warning-circle" aria-hidden="true"></i>Accept the terms to continue.</span>
+        </div>
+      </div>
+      <div class="tp-stack">
+        <h3 class="tp-h4">Radio states</h3>
+        <fieldset class="tp-check-group" role="radiogroup">
+          <legend>Billing</legend>
+          <label class="tp-check"><input type="radio" name="billing-dark"> Unchecked</label>
+          <label class="tp-check"><input type="radio" name="billing-dark" checked> Checked</label>
+          <label class="tp-check is-hover"><input type="radio" name="billing-dark"> Hover</label>
+          <label class="tp-check is-focus"><input type="radio" name="billing-dark"> Focus visible</label>
+          <label class="tp-check"><input type="radio" name="billing-dark" disabled> Disabled</label>
+        </fieldset>
+        <fieldset class="tp-check-group" role="radiogroup" aria-invalid="true" aria-describedby="plan-error-dark">
+          <legend>Plan</legend>
+          <label class="tp-check"><input type="radio" name="plan-dark"> Monthly</label>
+          <label class="tp-check"><input type="radio" name="plan-dark"> Yearly</label>
+          <span class="tp-error" id="plan-error-dark" role="alert"><i class="ph ph-warning-circle" aria-hidden="true"></i>Choose a plan.</span>
+        </fieldset>
+      </div>
+      <div class="tp-card tp-stack">
+        <h3 class="tp-h4">On a card</h3>
+        <fieldset class="tp-check-group">
+          <legend>Notify me about</legend>
+          <label class="tp-check"><input type="checkbox" data-indeterminate> All projects</label>
+          <label class="tp-check"><input type="checkbox" checked> Trail Peak</label>
+          <label class="tp-check"><input type="checkbox"> Brimfield Labs</label>
+        </fieldset>
+      </div>
+    </div>
+  </section>
+</main>
+<script>
+  // indeterminate has no HTML attribute; set it from script
+  document.querySelectorAll("[data-indeterminate]").forEach((el) => { el.indeterminate = true; });
+</script>
+<script src="https://unpkg.com/@phosphor-icons/web@2.1.1"></script>
+</body>
+</html>

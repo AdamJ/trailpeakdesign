@@ -72,6 +72,8 @@ const PAIRS = {
     ["--focus-ring", "--bg-secondary", NON_TEXT],
     ["--focus-ring", "--bg-3", NON_TEXT],
     ["--accent-control", "--bg-page", NON_TEXT],
+    ["--accent-control", "--bg-secondary", NON_TEXT], // checkbox/radio fill on a card
+    ["--accent-foreground", "--accent-control", NON_TEXT], // checkmark, dash, dot
     ["--border", "--bg-page", NON_TEXT],
     ["--input-border", "--bg-page", NON_TEXT],
     ["--accent-foreground", "--accent-strong", TEXT],
@@ -94,6 +96,8 @@ const PAIRS = {
     ["--focus-ring", "--bg-page", NON_TEXT],
     ["--focus-ring", "--bg-secondary", NON_TEXT],
     ["--accent-control", "--bg-page", NON_TEXT],
+    ["--accent-control", "--bg-secondary", NON_TEXT], // checkbox/radio fill on a card
+    ["--accent-foreground", "--accent-control", NON_TEXT], // checkmark, dash, dot
     ["--input-border", "--bg-page", NON_TEXT],
     ["--input-border", "--bg-secondary", NON_TEXT],
     ["--accent-foreground", "--accent-strong", TEXT],
