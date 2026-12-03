@@ -206,17 +206,112 @@
   color: var(--danger);
 }
 
-/** @use Checkbox or radio wrapped in its label */
+/** @use Checkbox or radio wrapped in its label: 20px custom control, checked fill --accent-control, :indeterminate dash, aria-invalid="true" error, :disabled. .is-hover and .is-focus force those looks for specimens */
 .tp-check {
-  display: flex;
+  display: inline-flex;
   align-items: center;
   gap: var(--space-2);
+  min-height: 24px; /* WCAG 2.5.8 target; the whole label is clickable */
   font-size: var(--fs-14);
+  font-weight: 400;
+  line-height: 1.4;
   color: var(--fg-primary);
+  cursor: pointer;
 }
 .tp-check input {
-  width: 18px;
-  height: 18px;
+  appearance: none;
+  flex: none;
+  display: grid;
+  place-content: center;
+  width: 20px;
+  height: 20px;
   margin: 0;
-  accent-color: var(--accent-control);
+  background: var(--bg-page);
+  border: 1px solid var(--input-border);
+  border-radius: var(--radius-xs);
+  box-shadow: 2px 2px 0 0 var(--shadow-card);
+  cursor: inherit;
+  transition: border-color var(--dur-fast) var(--ease-trail),
+    background-color var(--dur-fast) var(--ease-trail);
+}
+.dark .tp-check input { box-shadow: 2px 2px 0 0 var(--earth-bark-raise); }
+.tp-check input[type="radio"] { border-radius: 50%; }
+
+/* Mark: checkmark, dash, or dot drawn with clip-path (no glyph or SVG needed) */
+.tp-check input::before {
+  content: "";
+  width: 12px;
+  height: 12px;
+  background: var(--accent-foreground);
+  clip-path: polygon(14% 44%, 0 65%, 50% 100%, 100% 16%, 80% 0, 43% 62%);
+  transform: scale(0);
+  transition: transform var(--dur-fast) var(--ease-trail);
+}
+.tp-check input[type="checkbox"]:indeterminate::before {
+  clip-path: inset(40% 8% 40% 8% round 1px);
+}
+.tp-check input[type="radio"]::before {
+  width: 8px;
+  height: 8px;
+  clip-path: circle(50%);
+}
+
+/* Hover: border picks up the control accent */
+.tp-check:hover input:not(:disabled),
+.tp-check.is-hover input {
+  border-color: var(--accent-control);
+}
+
+/* Checked + indeterminate: --accent-control fill (ember light, clay dark) */
+.tp-check input:checked,
+.tp-check input[type="checkbox"]:indeterminate {
+  background: var(--accent-control);
+  border-color: var(--accent-control);
+}
+.tp-check input:checked::before,
+.tp-check input[type="checkbox"]:indeterminate::before {
+  transform: scale(1);
+}
+
+/* Focus: the global --focus-ring outline; .is-focus forces it for specimens */
+.tp-check.is-focus input {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 2px;
+}
+
+/* Error: on the input, or on a .tp-check-group for a radio group */
+.tp-check input[aria-invalid="true"],
+.tp-check-group[aria-invalid="true"] .tp-check input {
+  border-color: var(--danger);
+  box-shadow: 2px 2px 0 0 var(--danger);
+}
+
+/* Disabled: whole row dims, matching .tp-btn */
+.tp-check:has(input:disabled) {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* Windows High Contrast: hand drawing back to the native control */
+@media (forced-colors: active) {
+  .tp-check input { appearance: auto; }
+  .tp-check input::before { content: none; }
+}
+
+/** @use Fieldset that groups related .tp-check rows under a legend; role="radiogroup" for radios; aria-invalid="true" plus a .tp-error shows a group error */
+.tp-check-group {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  margin: 0;
+  padding: 0;
+  border: 0;
+  min-width: 0;
+}
+.tp-check-group legend {
+  padding: 0;
+  margin-bottom: var(--space-2);
+  font-size: var(--fs-14);
+  font-weight: 600;
+  color: var(--fg-primary);
 }

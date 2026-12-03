@@ -9,6 +9,7 @@ A list of preview components and elements, viewable in the browser.
 - [Card](/preview/card.html)
 - [Components (components.css)](/preview/components.html)
 - [Footer](/preview/footer.html)
+- [Checkbox and Radio](/preview/checkbox-radio.html)
 - [Form Fields](/preview/form-fields.html)
 - [Icons](/preview/icons.html)
 - [Logo](/preview/logo.html)

@@ -119,6 +119,8 @@ Never use blurry elevation shadows — they fight the paper-sticker aesthetic.
 - **Press:** shadow collapses to `2px 2px 0 0` — the surface "settles into the paper".
 - Never opacity-fade; always a deliberate color or offset change.
 
+**Checkbox and radio.** `.tp-check` draws its own 20px control so every state matches across browsers: a 1px `--input-border` box (circle for radio) with the same 2px offset drop as inputs, filled with `--accent-control` when checked or indeterminate (ember in light, clay in dark) and marked in `--accent-foreground`. Hover tints the border to `--accent-control`, keyboard focus uses the global `--focus-ring` outline, an invalid control takes a `--danger` border and drop, and a disabled row dims to 60% like a disabled button. Group related rows in a `fieldset.tp-check-group` with a `legend` (`role="radiogroup"` for radios). Every boundary and mark clears 3:1 in both themes (dark checkmark on clay is the tightest pair at 3.40:1), the label keeps the row at least 24px tall, and Windows High Contrast falls back to the native control. On iOS the same control sits in a 44pt row; see `ui_kits/ios_app/controls.jsx`.
+
 **Motion.** Short, unhurried. 120–360ms with `cubic-bezier(.22, .61, .36, 1)`. Fade + small translate, no bounces. The experience should feel like pages in a field notebook — turned, not flipped.
 
 **Transparency / blur.** Only on `btn-outline` — `backdrop-filter: blur(24px)` for a light, tactile outline pill. Otherwise opaque.
@@ -170,6 +172,7 @@ Never use blurry elevation shadows — they fight the paper-sticker aesthetic.
 │   ├── buttons.html
 │   ├── badges.html
 │   ├── card.html
+│   ├── checkbox-radio.html
 │   ├── form-fields.html
 │   ├── navigation.html
 │   ├── footer.html

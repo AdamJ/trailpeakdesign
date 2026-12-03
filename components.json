@@ -166,11 +166,38 @@
       "darkTokens": []
     },
     "tp-check": {
-      "use": "Checkbox or radio wrapped in its label",
+      "use": "Checkbox or radio wrapped in its label: 20px custom control, checked fill --accent-control, :indeterminate dash, aria-invalid=\"true\" error, :disabled. .is-hover and .is-focus force those looks for specimens",
+      "variants": [],
+      "states": [
+        ".is-hover",
+        ":disabled",
+        ":hover",
+        "[aria-invalid=\"true\"]"
+      ],
+      "tokens": [
+        "--accent-control",
+        "--accent-foreground",
+        "--bg-page",
+        "--danger",
+        "--dur-fast",
+        "--ease-trail",
+        "--fg-primary",
+        "--focus-ring",
+        "--fs-14",
+        "--input-border",
+        "--radius-xs",
+        "--shadow-card",
+        "--space-2"
+      ],
+      "darkTokens": [
+        "--earth-bark-raise"
+      ]
+    },
+    "tp-check-group": {
+      "use": "Fieldset that groups related .tp-check rows under a legend; role=\"radiogroup\" for radios; aria-invalid=\"true\" plus a .tp-error shows a group error",
       "variants": [],
       "states": [],
       "tokens": [
-        "--accent-control",
         "--fg-primary",
         "--fs-14",
         "--space-2"

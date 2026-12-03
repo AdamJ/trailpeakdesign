@@ -1,5 +1,5 @@
 // Trail Peak iOS — native control components
-// Segmented control, stepper, switch, date picker (wheel), slider, search field, action sheet
+// Segmented control, checkbox, radio, stepper, switch, date picker (wheel), slider, search field, action sheet
 
 function ControlsScreen() {
   return (
@@ -14,6 +14,20 @@ function ControlsScreen() {
       <div style={{ padding: '0 20px 32px', display: 'flex', flexDirection: 'column', gap: 24 }}>
         <ControlSection label="Segmented">
           <SegmentedControl options={['Day', 'Week', 'Month']} value="Week" />
+        </ControlSection>
+
+        <ControlSection label="Checkbox">
+          <SelectRow label="All projects"><Checkbox indeterminate /></SelectRow>
+          <SelectRow label="Trail Peak"><Checkbox checked /></SelectRow>
+          <SelectRow label="Brimfield Labs"><Checkbox /></SelectRow>
+          <SelectRow label="Archived" disabled><Checkbox disabled /></SelectRow>
+          <SelectRow label="I accept the terms"><Checkbox invalid /></SelectRow>
+        </ControlSection>
+
+        <ControlSection label="Radio">
+          <SelectRow label="Hourly"><Radio checked /></SelectRow>
+          <SelectRow label="Fixed fee"><Radio /></SelectRow>
+          <SelectRow label="Retainer" disabled><Radio disabled /></SelectRow>
         </ControlSection>
 
         <ControlSection label="Switch">
@@ -88,6 +102,54 @@ function SegmentedControl({ options, value }) {
           border: o === value ? `2px solid ${TP.bark}` : '2px solid transparent',
         }}>{o}</div>
       ))}
+    </div>
+  );
+}
+
+// ---------- Checkbox + Radio ----------
+// Mirrors .tp-check: 22pt control in a 44pt row (HIG hit target), --accent-control fill
+// (ember light), 1px input border with a 2px offset shadow, danger border when invalid.
+// iOS has no native checkbox: use these for multi-select forms; for a single choice in a
+// list, a trailing checkmark row is also fine. Expose with .accessibilityAddTraits(.isSelected)
+// or a Toggle with a custom style in SwiftUI.
+function SelectRow({ label, disabled, children }) {
+  return (
+    <div style={{
+      display: 'flex', alignItems: 'center', gap: 12, minHeight: 44, padding: '0 4px',
+      opacity: disabled ? 0.6 : 1,
+    }}>
+      {children}
+      <span style={{ fontSize: 15, color: TP.soil }}>{label}</span>
+    </div>
+  );
+}
+
+function controlBox({ on, invalid, round }) {
+  return {
+    width: 22, height: 22, flexShrink: 0,
+    borderRadius: round ? '50%' : 4,
+    display: 'grid', placeItems: 'center',
+    background: on ? 'var(--accent-control)' : TP.sand,
+    border: `1px solid ${invalid ? 'var(--danger)' : on ? 'var(--accent-control)' : 'var(--input-border)'}`,
+    boxShadow: `2px 2px 0 0 ${invalid ? 'var(--danger)' : 'var(--shadow-card)'}`,
+    color: 'var(--accent-foreground)', fontSize: 14,
+  };
+}
+
+function Checkbox({ checked, indeterminate, invalid }) {
+  const on = checked || indeterminate;
+  return (
+    <div role="checkbox" aria-checked={indeterminate ? 'mixed' : !!checked} style={controlBox({ on, invalid })}>
+      {checked && <i className="ph-bold ph-check" aria-hidden="true" />}
+      {indeterminate && <i className="ph-bold ph-minus" aria-hidden="true" />}
+    </div>
+  );
+}
+
+function Radio({ checked }) {
+  return (
+    <div role="radio" aria-checked={!!checked} style={controlBox({ on: checked, round: true })}>
+      {checked && <div style={{ width: 8, height: 8, borderRadius: '50%', background: 'var(--accent-foreground)' }} />}
     </div>
   );
 }
