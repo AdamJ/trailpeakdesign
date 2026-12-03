@@ -15,7 +15,12 @@
     "prefs",
     "shadcn",
     "Phosphor",
-    "llms"
+    "llms",
+    "BrimfieldUI",
+    "colorset",
+    "colorsets",
+    "SwiftUI",
+    "trailpeak"
   ],
   "ignorePaths": [
     "ds-inspection/**",

@@ -111,6 +111,7 @@ Markup rules:
 ## Machine-readable layer
 
 - `tokens.json` is generated: run `node scripts/build-tokens-json.mjs` after any token change and commit the result.
+- `tokens.json` is also the iOS source. [BrimfieldUI](https://github.com/AdamJ/brimfield-ui), the SwiftUI package for the iOS apps, maps its core colorsets to Trail Peak tokens in its `trailpeak-tokens.json` and regenerates them with `scripts/sync-trailpeak-tokens.py`. Its CI fails when the colorsets drift from Trail Peak. Renaming a mapped token (`--accent-strong`, `--accent-control`, `--focus-ring`, `--input-border`, `--border-subtle`, `--fg-*`, `--bg-*`, `--accent-alt-text`, `--accent-foreground`, `--danger*`, and the `--earth-*` palette entries it references) breaks that sync, so update the mapping in the same change. A value change only needs the sync script run in BrimfieldUI.
 - `components.json` and the class table in the Components section are generated from `components.css`: run `node scripts/build-components-json.mjs` after editing it. The script also lints (no hardcoded colors, no undefined tokens, every base class needs a `/** @use ... */` comment); CI fails if the generated files are stale.
 - `llms.txt` is the agent index; keep it in sync when files are added or renamed.
 - `scripts/check-token-contrast.mjs` checks semantic contrast in both themes. `scripts/scan-token-adoption.mjs <dir>` reports token vs hardcoded color use in a consumer project.
