@@ -122,7 +122,7 @@ The signature visual move: flat, offset box-shadows that look like stacked paper
 - `4px 4px 0 0 earth-bark` — resting buttons / small cards
 - `8px 8px 0 0 rgba(45,31,18,0.25)` — default card resting
 - `12px 12px 0 0 rgba(45,31,18,0.25)` — card hover (shadow _grows_ instead of lifts)
-- Layered moss + bark double-drop for the "Open Source" hero card (`12px 12px 0 5px bark, 12px 12px 0 0 moss`)
+- Layered band + bark rim (`.tp-card--layered`, `--showcase`, `--image`): `6px 6px 0 0 band, 6px 6px 0 5px bark`, growing to 12px on hover. Band is moss-deep (layered), clay (showcase) or a soft soil tint (image)
 
 Never use blurry elevation shadows — they fight the paper-sticker aesthetic.
 
@@ -175,7 +175,7 @@ Never use blurry elevation shadows — they fight the paper-sticker aesthetic.
 ├── PREVIEWS.md                      ← preview index
 ├── SKILL.md                         ← Agent Skills entry (user-invocable)
 ├── colors_and_type.css              ← tokens + semantic type classes
-├── components.css                   ← .tp-* component classes (button, card, form controls)
+├── components.css                   ← .tp-* component classes (button, link, badge, card variants, form controls)
 ├── assets/
 │   └── logo-app-icon.png            ← triangular monogram
 ├── preview/                         ← design-system token previews

@@ -9,6 +9,7 @@
 <script src="https://unpkg.com/@phosphor-icons/web@2.1.1"></script>
 <style>
 .wrap { padding: var(--space-6); }
+.cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 22rem), 1fr)); gap: var(--space-8); align-items: start; }
 </style>
 </head>
 <body class="tp-page">
@@ -19,6 +20,52 @@
       <button class="tp-btn tp-btn--primary" type="button">Save</button>
       <button class="tp-btn tp-btn--secondary" type="button">Cancel</button>
       <button class="tp-btn tp-btn--danger" type="button">Delete account</button>
+    </div>
+    <div class="tp-row">
+      <button class="tp-btn tp-btn--primary tp-btn--sm" type="button">Small</button>
+      <a class="tp-link" href="#">Text link</a>
+      <ul class="tp-badges" aria-label="Badges">
+        <li class="tp-badge">Default</li>
+        <li class="tp-badge tp-badge--accent">Accent</li>
+        <li class="tp-badge tp-badge--outline">Outline</li>
+        <li class="tp-badge tp-badge--alt">Alt</li>
+      </ul>
+    </div>
+    <div class="cards">
+      <article class="tp-card tp-card--layered tp-stack">
+        <p>Lorem ipsum dolor sit amet consectetur. Donec scelerisque facilisis egestas in tortor odio.</p>
+        <button class="tp-btn tp-btn--primary" type="button">Button</button>
+      </article>
+      <figure class="tp-card tp-card--callout">
+        <i class="ph ph-quotes" aria-hidden="true"></i>
+        <blockquote><p>Lorem ipsum dolor sit amet consectetur. In odio ullamcorper nulla odio vitae.</p></blockquote>
+        <figcaption>Owner of Quote<br>Role</figcaption>
+      </figure>
+      <article class="tp-card tp-card--showcase tp-stack">
+        <div class="tp-card-media"><div></div></div>
+        <header><h3 class="tp-h5">Component Library</h3></header>
+        <p>Built and documented reusable component library adopted across a complete product stack.</p>
+        <footer><button class="tp-btn tp-btn--primary" type="button">Button</button></footer>
+      </article>
+      <article class="tp-card tp-card--image tp-stack">
+        <div class="tp-card-media"><div></div></div>
+        <header><h3 class="tp-h5">Card Image</h3></header>
+        <p>Media card with a soft band that deepens on hover.</p>
+        <footer><button class="tp-btn tp-btn--primary" type="button">Button</button></footer>
+      </article>
+      <article class="tp-card tp-card--compact tp-card--sand tp-stack">
+        <h3 class="tp-h4 tp-heading-icon"><i class="ph ph-users-three" aria-hidden="true"></i>Customer Engagement</h3>
+        <p>Built and documented reusable component library adopted across a complete product stack.</p>
+        <ul class="tp-badges" aria-label="Tags"><li class="tp-badge tp-badge--alt">Research</li><li class="tp-badge tp-badge--accent">Design</li><li class="tp-badge tp-badge--outline">Ops</li></ul>
+        <div class="tp-row"><button class="tp-btn tp-btn--primary" type="button">Button</button><button class="tp-btn tp-btn--secondary" type="button">Button</button></div>
+      </article>
+      <article class="tp-card tp-stack">
+        <header><h3 class="tp-h5">Card with Columns</h3></header>
+        <div class="tp-card-columns">
+          <div class="tp-card-media"><div></div></div>
+          <p>Fill in body text here.</p>
+        </div>
+      </article>
     </div>
     <form class="tp-card tp-stack" action="#">
       <label class="tp-field">Name
@@ -43,6 +90,52 @@
       <button class="tp-btn tp-btn--primary" type="button">Save</button>
       <button class="tp-btn tp-btn--secondary" type="button">Cancel</button>
       <button class="tp-btn tp-btn--danger" type="button">Delete account</button>
+    </div>
+    <div class="tp-row">
+      <button class="tp-btn tp-btn--primary tp-btn--sm" type="button">Small</button>
+      <a class="tp-link" href="#">Text link</a>
+      <ul class="tp-badges" aria-label="Badges">
+        <li class="tp-badge">Default</li>
+        <li class="tp-badge tp-badge--accent">Accent</li>
+        <li class="tp-badge tp-badge--outline">Outline</li>
+        <li class="tp-badge tp-badge--alt">Alt</li>
+      </ul>
+    </div>
+    <div class="cards">
+      <article class="tp-card tp-card--layered tp-stack">
+        <p>Lorem ipsum dolor sit amet consectetur. Donec scelerisque facilisis egestas in tortor odio.</p>
+        <button class="tp-btn tp-btn--primary" type="button">Button</button>
+      </article>
+      <figure class="tp-card tp-card--callout">
+        <i class="ph ph-quotes" aria-hidden="true"></i>
+        <blockquote><p>Lorem ipsum dolor sit amet consectetur. In odio ullamcorper nulla odio vitae.</p></blockquote>
+        <figcaption>Owner of Quote<br>Role</figcaption>
+      </figure>
+      <article class="tp-card tp-card--showcase tp-stack">
+        <div class="tp-card-media"><div></div></div>
+        <header><h3 class="tp-h5">Component Library</h3></header>
+        <p>Built and documented reusable component library adopted across a complete product stack.</p>
+        <footer><button class="tp-btn tp-btn--primary" type="button">Button</button></footer>
+      </article>
+      <article class="tp-card tp-card--image tp-stack">
+        <div class="tp-card-media"><div></div></div>
+        <header><h3 class="tp-h5">Card Image</h3></header>
+        <p>Media card with a soft band that deepens on hover.</p>
+        <footer><button class="tp-btn tp-btn--primary" type="button">Button</button></footer>
+      </article>
+      <article class="tp-card tp-card--compact tp-card--sand tp-stack">
+        <h3 class="tp-h4 tp-heading-icon"><i class="ph ph-users-three" aria-hidden="true"></i>Customer Engagement</h3>
+        <p>Built and documented reusable component library adopted across a complete product stack.</p>
+        <ul class="tp-badges" aria-label="Tags"><li class="tp-badge tp-badge--alt">Research</li><li class="tp-badge tp-badge--accent">Design</li><li class="tp-badge tp-badge--outline">Ops</li></ul>
+        <div class="tp-row"><button class="tp-btn tp-btn--primary" type="button">Button</button><button class="tp-btn tp-btn--secondary" type="button">Button</button></div>
+      </article>
+      <article class="tp-card tp-stack">
+        <header><h3 class="tp-h5">Card with Columns</h3></header>
+        <div class="tp-card-columns">
+          <div class="tp-card-media"><div></div></div>
+          <p>Fill in body text here.</p>
+        </div>
+      </article>
     </div>
     <form class="tp-card tp-stack" action="#">
       <label class="tp-field">Name

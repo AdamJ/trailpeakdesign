@@ -42,13 +42,14 @@
       "darkTokens": []
     },
     "tp-btn": {
-      "use": "Buttons: 4px border and offset shadow; hover and press collapse the shadow and move 2px. Variants: primary, secondary, danger, outline, icon, social. .is-hover forces the hover look for specimens",
+      "use": "Buttons: 4px border and offset shadow; hover and press collapse the shadow and move 2px. Variants: primary, secondary, danger, outline, icon, social; --sm is the 14px size. .is-hover forces the hover look for specimens",
       "variants": [
         "tp-btn--danger",
         "tp-btn--icon",
         "tp-btn--outline",
         "tp-btn--primary",
         "tp-btn--secondary",
+        "tp-btn--sm",
         "tp-btn--social"
       ],
       "states": [
@@ -89,26 +90,112 @@
         "--fg-primary"
       ]
     },
-    "tp-card": {
-      "use": "Surface: 1px border, --radius-xl, 8px offset shadow (12px on hover); pair with .tp-stack for content",
+    "tp-link": {
+      "use": "Standalone text link (Figma btn-link): moss-deep underline; hover shifts to --fg-secondary",
       "variants": [],
       "states": [
+        ".is-hover",
         ":hover"
       ],
       "tokens": [
+        "--accent-alt-text",
+        "--border",
+        "--dur-fast",
+        "--ease-trail",
+        "--fg-secondary",
+        "--fs-14"
+      ],
+      "darkTokens": []
+    },
+    "tp-badges": {
+      "use": "List of badges: wrapping row with --space-1 gap, no bullets",
+      "variants": [],
+      "states": [],
+      "tokens": [
+        "--space-1"
+      ],
+      "darkTokens": []
+    },
+    "tp-card": {
+      "use": "Surface: 1px border, --radius-xl, 8px offset shadow (12px on hover); pair with .tp-stack for content. Direct-child header/footer get dividers. Variants: compact, sand, callout, layered, showcase, image",
+      "variants": [
+        "tp-card--callout",
+        "tp-card--compact",
+        "tp-card--image",
+        "tp-card--layered",
+        "tp-card--sand",
+        "tp-card--showcase"
+      ],
+      "states": [
+        ".is-hover",
+        ":hover"
+      ],
+      "tokens": [
+        "--accent",
+        "--accent-alt-text",
+        "--bg-3",
         "--bg-page",
         "--border",
+        "--border-subtle",
         "--dur-med",
         "--ease-trail",
+        "--fs-14",
+        "--fs-32",
         "--radius-xl",
         "--shadow-deep",
+        "--shadow-ink",
+        "--shadow-soft",
+        "--space-2",
+        "--space-3",
+        "--space-4",
         "--space-6",
+        "--space-8",
+        "--tp-card-band",
+        "--tp-card-offset",
         "--tp-card-shadow"
       ],
       "darkTokens": [
+        "--bg-3",
         "--bg-secondary",
-        "--earth-bark-raise"
+        "--earth-bark-raise",
+        "--tp-card-shadow"
       ]
+    },
+    "tp-card-media": {
+      "use": "Media frame holding one img, picture or video. As a card's first child it bleeds to the edges with a 1px divider",
+      "variants": [],
+      "states": [],
+      "tokens": [
+        "--accent-alt",
+        "--bg-3",
+        "--bg-page",
+        "--border",
+        "--overlay-paper",
+        "--radius-xl",
+        "--space-1",
+        "--space-3",
+        "--space-4",
+        "--space-8"
+      ],
+      "darkTokens": []
+    },
+    "tp-card-columns": {
+      "use": "Two-column row inside a card; collapses to one column under ~12rem per column",
+      "variants": [],
+      "states": [],
+      "tokens": [
+        "--space-4"
+      ],
+      "darkTokens": []
+    },
+    "tp-heading-icon": {
+      "use": "Heading with a leading Phosphor icon, e.g. h3.tp-h4.tp-heading-icon",
+      "variants": [],
+      "states": [],
+      "tokens": [
+        "--space-1"
+      ],
+      "darkTokens": []
     },
     "tp-field": {
       "use": "Wraps a label and one control; .tp-hint for helper text, .tp-error for the error message",
@@ -145,14 +232,12 @@
         "--font-sans",
         "--fs-16",
         "--input-border",
+        "--input-shadow",
         "--radius-sm",
-        "--shadow-card",
         "--space-3",
         "--trail-clay"
       ],
-      "darkTokens": [
-        "--earth-bark-raise"
-      ]
+      "darkTokens": []
     },
     "tp-error": {
       "use": "Error message inside a .tp-field; role=\"alert\", leads with a ph-warning-circle icon",
